@@ -12,7 +12,7 @@
  * gtag.js snippet and fires a pageview plus a few useful custom events.
  */
 (function () {
-  var MEASUREMENT_ID = "G-XXXXXXXXXX"; // <-- replace with your real GA4 ID
+  var MEASUREMENT_ID = "G-S2SN77NFSD"; // <-- replace with your real GA4 ID
 
   if (!MEASUREMENT_ID || MEASUREMENT_ID.indexOf("XXXX") !== -1) {
     // No real ID configured yet — skip loading GA so the console stays clean.
