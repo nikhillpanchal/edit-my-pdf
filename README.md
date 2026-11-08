@@ -1,30 +1,172 @@
-# Edit My PDF — v5
+# Edit My PDF
 
-A browser-only PDF editor for GitHub Pages. The editor preserves original PDF pages as native PDF content and applies only localized edits.
+A free, browser-based PDF editor for editing text, images, pages and PDFs locally — without uploading your documents to a server.
 
-## v5 rendering architecture
+🌐 **[Open Edit My PDF](https://nikhillpanchal.github.io/edit-my-pdf/)**
 
-- Original PDF page content is never rasterized for normal editing/export.
-- Existing text edits use a **hybrid replacement renderer**: the original page remains vector/native, while only replacement glyphs are rendered to a high-DPI transparent PNG and composited over a localized background cover. This avoids corrupting subsetted/CID font encodings found in many real-world PDFs.
-- Browser rendering attempts to load the PDF.js-resolved source font data for visual fidelity, with a portable family fallback (`Calibri`, `Carlito`, Arial/Helvetica, etc.).
-- Background covers are estimated from the surrounding pixels of the edited object rather than using hard-coded white.
-- Existing PDF images, including small icons and image masks, are selectable and support remove, delete-frame, and change-image workflows.
-- New annotations continue to use vector PDF text where supported; signature handwriting remains rasterized only for the signature annotation.
+---
 
-## Universal-PDF design principle
+## 🚀 Features
 
-The editor does not assume a single resume template or a single font. Font family, weight, style, dimensions, page coordinates, and background are discovered from the current PDF at runtime. Where a PDF's internal font cannot safely encode newly typed Unicode text, the editor falls back to localized high-DPI raster replacement rather than modifying the source font or corrupting the document.
+- ✏️ Edit existing PDF text
+- 🖼️ Select, replace and remove PDF images
+- 📄 Add and manage PDF pages
+- 🔄 Rotate and reorder pages
+- 🗑️ Delete pages
+- 📎 Add PDFs to an existing document
+- ✍️ Add signatures and annotations
+- 📝 Fill supported PDF form fields
+- 🔗 Merge and split PDF documents
+- 🗜️ Compress PDFs
+- ↩️ Undo and redo editing actions
+- 💻 Runs entirely in the browser
 
-## Run
+---
 
-Open `index.html` through a local HTTP server such as VS Code Live Server, or deploy the folder to GitHub Pages.
+## 🔒 Privacy by Design
 
-All PDF processing remains client-side.
+Edit My PDF is designed around client-side document processing.
 
+Your PDF is processed directly in the browser using JavaScript. The application does not require users to upload their documents to a backend server for editing.
 
-## v7 color regression fix
-Replacement text color is estimated from high-contrast core glyph pixels rather than the most frequent anti-aliased pixel, preventing black text from being exported as washed-out gray while preserving genuinely colored text.
+**Your documents stay on your device during normal editing workflows.**
 
+---
 
-### Compression behavior
-The Compress tool does not rasterize PDFs that contain native/selectable text. For those files it performs a structure-preserving pdf-lib save and only uses the result when it is actually smaller; otherwise the original bytes are returned. Image-only/scanned PDFs may use JPEG raster compression according to the selected level. This keeps text/vector PDFs sharp and selectable.
+## 🧩 PDF Editing Architecture
+
+The editor is designed to preserve the original PDF rather than rasterizing every page during normal editing and export.
+
+### Native PDF preservation
+
+Original PDF page content remains native PDF content wherever possible, while localized edits are applied only where changes are required.
+
+This helps preserve:
+
+- Text selectability
+- Vector graphics
+- Original page quality
+- Existing PDF structure
+- Embedded images
+
+### Existing text editing
+
+Existing PDF text uses a hybrid replacement approach.
+
+The original page remains native/vector content while replacement text is rendered locally and composited only over the affected region.
+
+This approach helps handle real-world PDFs containing subsetted and CID-encoded fonts without modifying or corrupting the original font data.
+
+### Font handling
+
+Font family, weight, style, dimensions and page coordinates are discovered from the current PDF at runtime rather than assuming a specific document template or font.
+
+Where the original PDF font cannot safely encode newly entered Unicode text, the editor can fall back to localized high-DPI rendering for the replacement rather than modifying the source font.
+
+### Image handling
+
+Existing PDF images — including small images, icons and image masks — can be discovered and selected.
+
+Supported image workflows include:
+
+- Replace image
+- Remove image
+- Delete image frame
+- Re-select replacement images
+
+---
+
+## 🌍 Universal PDF Design
+
+The editor is not designed around a single resume template or document format.
+
+It discovers document characteristics from the PDF being edited, including:
+
+- Font family
+- Font weight
+- Font style
+- Text dimensions
+- Page coordinates
+- Background characteristics
+- Existing images and image masks
+
+This allows the editor to work across different PDF layouts instead of relying on hard-coded resume templates or specific text strings.
+
+---
+
+## 🗜️ Compression
+
+The Compress tool uses different handling depending on the PDF type.
+
+### Native/selectable PDFs
+
+PDFs containing native/selectable text are **not unnecessarily rasterized**.
+
+The editor performs a structure-preserving PDF save and uses the compressed result only when it is actually smaller than the original.
+
+If the resulting file would be larger, the original PDF bytes are preserved.
+
+### Scanned/image-only PDFs
+
+Image-only and scanned PDFs may use controlled JPEG-based image compression according to the selected compression level.
+
+This allows scanned documents to be reduced in size while keeping native text/vector PDFs sharp and selectable.
+
+---
+
+## 🛠️ Technology
+
+Built with browser-based technologies:
+
+- HTML
+- CSS
+- JavaScript
+- PDF.js
+- pdf-lib
+- fontkit
+- GitHub Pages
+
+No application server is required for the core PDF editing workflow.
+
+---
+
+## ▶️ Run Locally
+
+Clone the repository and open the project through a local HTTP server.
+
+For example, using VS Code:
+
+1. Open the project folder.
+2. Install/use **Live Server**.
+3. Open `index.html` with Live Server.
+4. Start editing PDFs directly in the browser.
+
+Opening the application through a local HTTP server is recommended because browser security restrictions can affect local file loading.
+
+---
+
+## 🌐 Deployment
+
+The project is deployed using GitHub Pages.
+
+**Live application:**
+
+https://nikhillpanchal.github.io/edit-my-pdf/
+
+The repository contains the complete client-side application and can be deployed as a static site.
+
+---
+
+## 📁 Project Structure
+
+```text
+edit-my-pdf/
+├── assets/
+│   └── fonts/
+├── css/
+│   └── styles.css
+├── js/
+│   ├── analytics.js
+│   └── app.js
+├── index.html
+└── README.md
