@@ -8,6 +8,56 @@
 const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
 
 /* ------------------------------------------------------------------ *
+ * Font Catalog (Top Free Commercial Alternatives to Paid Fonts)
+ * ------------------------------------------------------------------ */
+const FONT_REGISTRY = {
+  // Standard PDF 14 Built-ins
+  helv: { label: "Helvetica / Arial (Standard Sans)", family: "Helvetica, Arial, sans-serif", standard: StandardFonts.Helvetica },
+  helvBold: { label: "Helvetica / Arial Bold", family: "Helvetica, Arial, sans-serif", weight: "700", standard: StandardFonts.HelveticaBold },
+  times: { label: "Times Roman (Standard Serif)", family: "'Times New Roman', Times, serif", standard: StandardFonts.TimesRoman },
+  courier: { label: "Courier (Standard Mono)", family: "'Courier New', Courier, monospace", standard: StandardFonts.Courier },
+  hand: { label: "Caveat (Handwriting / Signature)", family: "'Caveat', cursive", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/Caveat%5Bwght%5D.ttf" },
+
+  // Swiss & Neo-Grotesque (Helvetica / Arial / Univers / Söhne alternatives)
+  inter: { label: "Inter (Helvetica / Neue Haas alternative)", family: "'Inter', Arial, sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" },
+  roboto: { label: "Roboto (Univers alternative)", family: "'Roboto', Arial, sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/Roboto%5Bwdth%2Cwght%5D.ttf" },
+  arimo: { label: "Arimo (Metric-identical Arial alternative)", family: "'Arimo', Arial, sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/apache/arimo/Arimo%5Bwght%5D.ttf" },
+  worksans: { label: "Work Sans (Akzidenz-Grotesk alternative)", family: "'Work Sans', Arial, sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/worksans/WorkSans%5Bwght%5D.ttf" },
+
+  // Geometric Sans (Futura / Gotham / Proxima Nova / Avenir alternatives)
+  montserrat: { label: "Montserrat (Gotham alternative)", family: "'Montserrat', sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf" },
+  jost: { label: "Jost (Futura alternative)", family: "'Jost', sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/jost/Jost%5Bital%2Cwght%5D.ttf" },
+  dmsans: { label: "DM Sans (Circular Std alternative)", family: "'DM Sans', sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf" },
+  plusjakarta: { label: "Plus Jakarta Sans (Modern Geometric)", family: "'Plus Jakarta Sans', sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf" },
+
+  // Humanist Sans (Gill Sans / Frutiger / Lucida alternatives)
+  lato: { label: "Lato (Gill Sans alternative)", family: "'Lato', sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/Lato-Regular.ttf" },
+  firasans: { label: "Fira Sans (Meta alternative)", family: "'Fira Sans', sans-serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/firasans/FiraSans-Regular.ttf" },
+
+  // Classic Serifs (Times New Roman / Garamond / Baskerville / Georgia alternatives)
+  tinos: { label: "Tinos (Metric-identical Times alternative)", family: "'Tinos', 'Times New Roman', serif", url: "https://raw.githubusercontent.com/google/fonts/main/apache/tinos/Tinos-Regular.ttf" },
+  ebgaramond: { label: "EB Garamond (Adobe Garamond alternative)", family: "'EB Garamond', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf" },
+  cormorant: { label: "Cormorant Garamond (Editorial Garamond)", family: "'Cormorant Garamond', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond-Regular.ttf" },
+  librebaskerville: { label: "Libre Baskerville (Baskerville alternative)", family: "'Libre Baskerville', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/librebaskerville/LibreBaskerville-Regular.ttf" },
+  caslon: { label: "Libre Caslon (Caslon alternative)", family: "'Libre Caslon Text', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/librecaslontext/LibreCaslonText-Regular.ttf" },
+  lora: { label: "Lora (Georgia alternative)", family: "'Lora', Georgia, serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/Lora%5Bwght%5D.ttf" },
+  crimson: { label: "Crimson Pro (Minion Pro alternative)", family: "'Crimson Pro', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/crimsonpro/CrimsonPro%5Bwght%5D.ttf" },
+
+  // High-Contrast Display & Slab Serifs (Didot / Bodoni / Clarendon alternatives)
+  playfair: { label: "Playfair Display (Didot / Bodoni alternative)", family: "'Playfair Display', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf" },
+  bodoni: { label: "Bodoni Moda (Didone Luxury alternative)", family: "'Bodoni Moda', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf" },
+  fraunces: { label: "Fraunces (Editorial New alternative)", family: "'Fraunces', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/Fraunces%5Bopsz%2Cwght%5D.ttf" },
+  besley: { label: "Besley (Clarendon alternative)", family: "'Besley', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/besley/Besley%5Bital%2Cwght%5D.ttf" },
+  arvo: { label: "Arvo (Rockwell alternative)", family: "'Arvo', serif", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/arvo/Arvo-Regular.ttf" },
+
+  // Monospace & Developer Fonts (Courier / SF Mono / Consolas alternatives)
+  cousine: { label: "Cousine (Metric-identical Courier alternative)", family: "'Cousine', 'Courier New', monospace", url: "https://raw.githubusercontent.com/google/fonts/main/apache/cousine/Cousine-Regular.ttf" },
+  firacode: { label: "Fira Code (Coding Mono alternative)", family: "'Fira Code', monospace", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/firacode/FiraCode%5Bwght%5D.ttf" },
+  ibmplexmono: { label: "IBM Plex Mono (Technical Mono)", family: "'IBM Plex Mono', monospace", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Regular.ttf" },
+  spacemono: { label: "Space Mono (Modern Display Mono)", family: "'Space Mono', monospace", url: "https://raw.githubusercontent.com/google/fonts/main/ofl/spacemono/SpaceMono-Regular.ttf" }
+};
+
+/* ------------------------------------------------------------------ *
  * Small shared utilities
  * ------------------------------------------------------------------ */
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -15,6 +65,15 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
 function uid() {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function formatBytes(bytes) {
@@ -32,6 +91,7 @@ function hexToRgb01(hex) {
 let toastTimer = null;
 function showToast(message, duration = 3200) {
   const el = $("#toast");
+  if (!el) return;
   el.textContent = message;
   el.hidden = false;
   clearTimeout(toastTimer);
@@ -50,10 +110,9 @@ function downloadBytes(bytes, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-/** Called after every successful export, across every tool. */
 function announceDownload(toolName) {
   showToast("Downloaded! Created with ❤️ by a Tech Recruiter.");
-  window.trackDownload(toolName);
+  if (typeof window.trackDownload === "function") window.trackDownload(toolName);
 }
 
 function readFileAsArrayBuffer(file) {
@@ -83,8 +142,31 @@ function loadImageEl(src) {
   });
 }
 
-/** Generic drag/drop + click-to-choose wiring for a dropzone. */
+async function renderPdfPageHiDPI(pdfjsPage, canvas, cssScale, extraRenderOpts = {}) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const cssViewport = pdfjsPage.getViewport({ scale: cssScale });
+  const hiViewport = pdfjsPage.getViewport({ scale: cssScale * dpr });
+  canvas.width = Math.max(1, Math.floor(hiViewport.width));
+  canvas.height = Math.max(1, Math.floor(hiViewport.height));
+  canvas.style.width = Math.floor(cssViewport.width) + "px";
+  canvas.style.height = Math.floor(cssViewport.height) + "px";
+  const ctx = canvas.getContext("2d", extraRenderOpts.contextAlpha === false ? { alpha: false } : undefined);
+  await pdfjsPage.render({
+    canvasContext: ctx,
+    viewport: hiViewport,
+    ...(extraRenderOpts.background ? { background: extraRenderOpts.background } : {}),
+  }).promise;
+  return cssViewport;
+}
+
+async function safeDestroyPdfjsDoc(doc) {
+  if (doc && typeof doc.destroy === "function") {
+    try { await doc.destroy(); } catch (_) {}
+  }
+}
+
 function wireDropzone(zoneEl, inputEl, onFiles) {
+  if (!zoneEl || !inputEl) return;
   zoneEl.addEventListener("dragover", (e) => { e.preventDefault(); zoneEl.classList.add("drag-over"); });
   zoneEl.addEventListener("dragleave", () => zoneEl.classList.remove("drag-over"));
   zoneEl.addEventListener("drop", (e) => {
@@ -92,6 +174,7 @@ function wireDropzone(zoneEl, inputEl, onFiles) {
     zoneEl.classList.remove("drag-over");
     const files = Array.from(e.dataTransfer.files).filter((f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"));
     if (files.length) onFiles(files);
+    else showToast("Please drop a valid PDF file.");
   });
   inputEl.addEventListener("change", () => {
     if (inputEl.files.length) onFiles(Array.from(inputEl.files));
@@ -108,7 +191,30 @@ function withErrorToast(promise, context) {
 }
 
 /* ------------------------------------------------------------------ *
- * Router — hash-based, one <main> view per tool
+ * Theme toggle
+ * ------------------------------------------------------------------ */
+(function initTheme() {
+  try {
+    const saved = localStorage.getItem("emp_theme");
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.setAttribute("data-theme", saved);
+    }
+  } catch (_) {}
+  const btn = $("#btn-theme-toggle");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = cur ? cur === "dark" : prefersDark;
+      const next = isDark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("emp_theme", next); } catch (_) {}
+    });
+  }
+})();
+
+/* ------------------------------------------------------------------ *
+ * Router
  * ------------------------------------------------------------------ */
 const TOOLS = ["edit", "merge", "split", "fill", "compress"];
 
@@ -124,7 +230,7 @@ function renderRoute() {
     $("#view-home").hidden = false;
   } else {
     $("#view-" + tool).hidden = false;
-    window.trackToolOpen(tool);
+    if (typeof window.trackToolOpen === "function") window.trackToolOpen(tool);
   }
   $$(".topnav a").forEach((a) => a.classList.toggle("active", a.dataset.tool === tool));
   window.scrollTo(0, 0);
@@ -132,31 +238,55 @@ function renderRoute() {
 window.addEventListener("hashchange", renderRoute);
 
 /* ==================================================================== *
- *  SIGNATURE MODAL  (shared by the Edit tool)
- *  Returns a Promise<{dataUrl, width, height}> or null if cancelled.
+ *  SIGNATURE MODAL
  * ==================================================================== */
 const SignaturePad = (() => {
   const modal = $("#sig-modal");
   const canvas = $("#sig-draw-canvas");
   const ctx = canvas.getContext("2d");
+  const inkColorInput = $("#sig-ink-color");
   let drawing = false, lastPt = null, hasDrawn = false;
   let resolveFn = null;
+
+  function settle(val) {
+    if (resolveFn) {
+      const fn = resolveFn;
+      resolveFn = null;
+      fn(val);
+    }
+  }
+
+  function applyStrokeStyle() {
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = inkColorInput ? inkColorInput.value : "#1c2530";
+  }
 
   function resizeCanvasForDPR() {
     const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.scale(dpr, dpr);
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.strokeStyle = "#1c2530";
+    applyStrokeStyle();
   }
 
   function clearDraw() {
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.restore();
     hasDrawn = false;
+  }
+
+  if (inkColorInput) {
+    inkColorInput.addEventListener("input", () => {
+      applyStrokeStyle();
+      const preview = $("#sig-type-preview");
+      if (preview) preview.style.color = inkColorInput.value;
+    });
   }
 
   function ptFromEvent(e) {
@@ -167,7 +297,12 @@ const SignaturePad = (() => {
 
   canvas.addEventListener("pointerdown", (e) => {
     drawing = true; hasDrawn = true;
+    applyStrokeStyle();
     lastPt = ptFromEvent(e);
+    ctx.beginPath();
+    ctx.arc(lastPt.x, lastPt.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.fill();
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", (e) => {
@@ -184,7 +319,6 @@ const SignaturePad = (() => {
   );
   $("#sig-clear-draw").addEventListener("click", clearDraw);
 
-  // Tabs
   $$(".sig-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       $$(".sig-tab").forEach((t) => t.classList.remove("active"));
@@ -193,12 +327,10 @@ const SignaturePad = (() => {
     });
   });
 
-  // Type tab live preview
   const typeInput = $("#sig-type-input");
   const typePreview = $("#sig-type-preview");
   typeInput.addEventListener("input", () => { typePreview.textContent = typeInput.value; });
 
-  // Upload tab
   let uploadedDataUrl = null;
   $("#sig-upload-input").addEventListener("change", async (e) => {
     const file = e.target.files[0];
@@ -213,27 +345,58 @@ const SignaturePad = (() => {
     return $(".sig-tab.active").dataset.sigTab;
   }
 
+  function cropSignatureCanvas(srcCanvas, pad = 12) {
+    const w = srcCanvas.width, h = srcCanvas.height;
+    const sctx = srcCanvas.getContext("2d");
+    const data = sctx.getImageData(0, 0, w, h).data;
+    let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const a = data[(y * w + x) * 4 + 3];
+        if (a > 15) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          found = true;
+        }
+      }
+    }
+    if (!found) return null;
+    const x0 = Math.max(0, minX - pad);
+    const y0 = Math.max(0, minY - pad);
+    const cropW = Math.min(w - x0, (maxX - minX + 1) + pad * 2);
+    const cropH = Math.min(h - y0, (maxY - minY + 1) + pad * 2);
+    const out = document.createElement("canvas");
+    out.width = cropW;
+    out.height = cropH;
+    out.getContext("2d").drawImage(srcCanvas, x0, y0, cropW, cropH, 0, 0, cropW, cropH);
+    return { dataUrl: out.toDataURL("image/png"), width: cropW, height: cropH };
+  }
+
   async function buildResult() {
     const tab = activeTab();
     if (tab === "draw") {
       if (!hasDrawn) return null;
-      const dataUrl = canvas.toDataURL("image/png");
-      const rect = canvas.getBoundingClientRect();
-      return { dataUrl, width: rect.width, height: rect.height };
+      return cropSignatureCanvas(canvas, 14) || {
+        dataUrl: canvas.toDataURL("image/png"),
+        width: canvas.width,
+        height: canvas.height,
+      };
     }
     if (tab === "type") {
       const name = typeInput.value.trim();
       if (!name) return null;
       const off = document.createElement("canvas");
-      off.width = 900; off.height = 260;
+      off.width = 1100; off.height = 300;
       const octx = off.getContext("2d");
       octx.clearRect(0, 0, off.width, off.height);
       octx.font = "140px 'Caveat', cursive";
-      octx.fillStyle = "#1c2530";
+      octx.fillStyle = inkColorInput ? inkColorInput.value : "#1c2530";
       octx.textBaseline = "middle";
       const w = octx.measureText(name).width;
-      octx.fillText(name, (off.width - w) / 2, off.height / 2 + 10);
-      return { dataUrl: off.toDataURL("image/png"), width: off.width, height: off.height };
+      octx.fillText(name, Math.max(20, (off.width - w) / 2), off.height / 2 + 8);
+      return cropSignatureCanvas(off, 16) || { dataUrl: off.toDataURL("image/png"), width: off.width, height: off.height };
     }
     if (tab === "upload") {
       if (!uploadedDataUrl) return null;
@@ -247,10 +410,11 @@ const SignaturePad = (() => {
     const result = await buildResult();
     if (!result) { showToast("Add a signature first — draw, type or upload one."); return; }
     modal.close();
-    if (resolveFn) resolveFn(result);
+    settle(result);
   });
-  $("#sig-cancel").addEventListener("click", () => { modal.close(); if (resolveFn) resolveFn(null); });
-  $("#sig-close").addEventListener("click", () => { modal.close(); if (resolveFn) resolveFn(null); });
+  $("#sig-cancel").addEventListener("click", () => { modal.close(); settle(null); });
+  $("#sig-close").addEventListener("click", () => { modal.close(); settle(null); });
+  modal.addEventListener("close", () => settle(null));
 
   return {
     open() {
@@ -265,52 +429,35 @@ const SignaturePad = (() => {
 })();
 
 /* ==================================================================== *
- *  EDIT TOOL — add text / image / signature, rotate / delete / reorder,
- *  merge more files in. Everything funnels into one "scratch" PDFDocument
- *  so every page the user sees is always upright (Rotate = 0) and its
- *  raw point-size always matches exactly what's on screen. That
- *  invariant is what keeps annotation placement bug-free.
+ *  EDIT TOOL
  * ==================================================================== */
 const EditTool = (() => {
   const state = {
-    scratchDoc: null,       // pdf-lib PDFDocument — every plan page physically lives here
-    scratchPdfjsDoc: null,  // pdf.js document for the same bytes, for preview rendering
+    scratchDoc: null,
+    scratchPdfjsDoc: null,
     fileName: "document.pdf",
-    plan: [],               // ordered [{ id, pageIndex }] — pageIndex into scratchDoc
-    annotations: {},        // planEntryId -> [annotation, ...]
-    scale: 1.3,             // CSS px per PDF point
+    plan: [],
+    annotations: {},
+    scale: 1.3,
     toolMode: "select",
     selectedAnnotId: null,
     pendingPlacePoint: null,
     pendingImageReplace: null,
-    existingTextItems: {},      // planEntryId -> [{id, text, x, y, w, h, fontSize, fontKey}]
-    existingTextEdits: {},      // planEntryId -> {itemId: {text, ...style}}
+    existingTextItems: {},
+    existingTextEdits: {},
     activeTextEdit: null,
-    selectedExisting: null, // { type: "text"|"image", entryId, itemId }
-    existingImageItems: {},     // planEntryId -> [{id, x, y, w, h}] — images already in the source PDF
-    existingImageEdits: {},     // planEntryId -> {imageId: {action, x, y, w, h, bgColor, replacementDataUrl}}
-    pageAnalysisCanvases: {},   // planEntryId -> offscreen 1x raster used only for background/color sampling
+    selectedExisting: null,
+    existingImageItems: {},
+    existingImageEdits: {},
+    pageAnalysisCanvases: {},
+    pageAnalysisScales: {},
     history: { undo: [], redo: [] },
   };
 
-  // Calibri-compatible open font bundled with the app. Many recruiter/resume PDFs
-  // use Calibri but the browser PDF parser may expose only a fallback font name.
-  // Carlito is a portable fallback for PDFs whose original font cannot be safely
-  // used for new Unicode text. When PDF.js exposes the source font bytes, the
-  // browser renderer uses them for a closer visual match without embedding them.
-  const bundledFontBytes = {};
+  const fontBytesCache = new Map();
   const browserFontFaceCache = new Map();
   const visiblePageCanvases = new Map();
 
-  /* ---------------- Undo / redo ----------------
-     Every editable piece of state (page order/rotation via `plan`,
-     annotations, and both existing-content edit maps) is plain,
-     JSON-cloneable data — none of it references the heavy scratchDoc or
-     pdf.js objects directly (page rotation just points at a different,
-     already-baked page index, and that old page index is never removed,
-     so "undo a rotation" is simply pointing back at it). That means a
-     full undo/redo stack can just be snapshots of this small slice of
-     state, with no need to touch or clone the PDF documents themselves. */
   function snapshotState() {
     return JSON.stringify({
       plan: state.plan,
@@ -325,17 +472,11 @@ const EditTool = (() => {
     state.annotations = snap.annotations;
     state.existingTextEdits = snap.existingTextEdits;
     state.existingImageEdits = snap.existingImageEdits;
-    // The discovered-item caches (existingTextItems/existingImageItems)
-    // aren't part of the snapshot — they're derived, position-dependent
-    // data keyed by page index. If a rotation is undone/redone, the plan's
-    // pageIndex changes but a stale cache computed for the *other* index
-    // would otherwise stick around and misplace every hit box again.
-    // Clearing both forces a fresh, correct rediscovery on next render.
     state.existingTextItems = {};
     state.existingImageItems = {};
     state.selectedExisting = null;
+    state.selectedAnnotId = null;
   }
-  /** Call this right BEFORE making any change worth being able to undo. */
   function pushHistory() {
     if (!state.scratchDoc) return;
     state.history.undo.push(snapshotState());
@@ -348,6 +489,7 @@ const EditTool = (() => {
     clearActiveTextEditor(false);
     state.history.redo.push(snapshotState());
     applySnapshot(state.history.undo.pop());
+    contextPanel.hidden = true;
     updateUndoRedoButtons();
     renderAll();
   }
@@ -356,6 +498,7 @@ const EditTool = (() => {
     clearActiveTextEditor(false);
     state.history.undo.push(snapshotState());
     applySnapshot(state.history.redo.pop());
+    contextPanel.hidden = true;
     updateUndoRedoButtons();
     renderAll();
   }
@@ -371,10 +514,6 @@ const EditTool = (() => {
   const thumbList = $("#thumb-list");
   const contextPanel = $("#context-panel");
 
-  /* ---------------- Rotation math ----------------
-     Physically bakes a page's rotation into a brand-new Rotate=0 page so
-     the raw coordinate space always equals the display space. See the
-     project README for the corner-mapping derivation. */
   async function bakePage(sourcePage, extraDeg) {
     const embedded = await state.scratchDoc.embedPage(sourcePage);
     const w = embedded.width, h = embedded.height;
@@ -389,12 +528,11 @@ const EditTool = (() => {
     return state.scratchDoc.getPageIndices().length - 1;
   }
 
-  /** Matching transform for an annotation box when its page rotates 90°. */
   function rotateAnnotBox(a, oldW, oldH, dir) {
     let nx, ny, nw, nh;
-    if (dir === "right") { // clockwise
+    if (dir === "right") {
       nx = oldH - a.y - a.h; ny = a.x; nw = a.h; nh = a.w;
-    } else { // counter-clockwise
+    } else {
       nx = a.y; ny = oldW - a.x - a.w; nw = a.h; nh = a.w;
     }
     a.x = nx; a.y = ny; a.w = nw; a.h = nh;
@@ -402,7 +540,9 @@ const EditTool = (() => {
 
   async function refreshScratchPreview() {
     const bytes = await state.scratchDoc.save();
+    const prevDoc = state.scratchPdfjsDoc;
     state.scratchPdfjsDoc = await pdfjsLib.getDocument({ data: bytes }).promise;
+    await safeDestroyPdfjsDoc(prevDoc);
   }
 
   async function addSourceFile(file, { asNewDocument }) {
@@ -417,16 +557,19 @@ const EditTool = (() => {
       state.existingTextItems = {};
       state.existingTextEdits = {};
       state.activeTextEdit = null;
+      state.selectedAnnotId = null;
+      state.selectedExisting = null;
       state.existingImageItems = {};
       state.existingImageEdits = {};
       state.pageAnalysisCanvases = {};
+      state.pageAnalysisScales = {};
       state.history = { undo: [], redo: [] };
       state.fileName = file.name;
     }
     const srcPages = srcDoc.getPages();
     for (const p of srcPages) {
       const angle = p.getRotation().angle || 0;
-      const idx = await bakePage(p, angle); // normalize any intrinsic rotation too
+      const idx = await bakePage(p, angle);
       const entryId = uid();
       state.plan.push({ id: entryId, pageIndex: idx });
       state.annotations[entryId] = [];
@@ -435,6 +578,7 @@ const EditTool = (() => {
       state.existingImageItems[entryId] = [];
       state.existingImageEdits[entryId] = {};
       state.pageAnalysisCanvases[entryId] = null;
+      state.pageAnalysisScales[entryId] = 4;
     }
     await refreshScratchPreview();
   }
@@ -443,41 +587,44 @@ const EditTool = (() => {
     try {
       await withErrorToast(addSourceFile(file, { asNewDocument: true }), "edit:load");
       dropzone.hidden = true;
+      dropzone.style.display = "none";
       shell.hidden = false;
+      contextPanel.hidden = true;
       $("#editor-filename").textContent = state.fileName;
       updateUndoRedoButtons();
       renderAll();
-    } catch (_) { /* toast already shown */ }
+    } catch (_) {}
   }
 
-  /* ---------------- Rendering ---------------- */
+  const newFileBtn = $("#btn-edit-new-file");
+  if (newFileBtn) {
+    newFileBtn.addEventListener("click", () => {
+      $("#edit-file-input").click();
+    });
+  }
+
   function pageDispSize(entry) {
     const page = state.scratchDoc.getPage(entry.pageIndex);
-    return page.getSize(); // always the display size, per our baking invariant
+    return page.getSize();
   }
 
   async function renderPageCanvas(entry, canvas) {
     const pdfjsPage = await state.scratchPdfjsDoc.getPage(entry.pageIndex + 1);
-    const viewport = pdfjsPage.getViewport({ scale: state.scale });
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    await pdfjsPage.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+    return renderPdfPageHiDPI(pdfjsPage, canvas, state.scale);
   }
 
   async function renderThumbCanvas(entry, canvas, targetWidth) {
     const pdfjsPage = await state.scratchPdfjsDoc.getPage(entry.pageIndex + 1);
     const base = pdfjsPage.getViewport({ scale: 1 });
     const scale = targetWidth / base.width;
-    const viewport = pdfjsPage.getViewport({ scale });
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    await pdfjsPage.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+    await renderPdfPageHiDPI(pdfjsPage, canvas, scale);
   }
 
+  /* ---------------- Added Annotations (Text / Image / Signature / Cover) ---------------- */
   function renderAnnotEl(entry, annot) {
     const el = document.createElement("div");
     const kindClass = annot.type === "text" ? "text-annot" : annot.type === "whiteout" ? "whiteout-annot" : "image-annot";
-    el.className = "annot " + kindClass;
+    el.className = "annot " + kindClass + (state.selectedAnnotId === annot.id ? " selected" : "");
     el.dataset.id = annot.id;
     el.style.left = annot.x * state.scale + "px";
     el.style.top = annot.y * state.scale + "px";
@@ -485,14 +632,40 @@ const EditTool = (() => {
     if (annot.type === "image" || annot.type === "whiteout") el.style.height = annot.h * state.scale + "px";
 
     if (annot.type === "text") {
-      el.contentEditable = "true";
-      el.style.fontSize = annot.fontSize * state.scale + "px";
-      el.style.color = annot.color;
-      el.style.fontFamily = annot.fontKey === "hand" ? "var(--font-sign)" : annot.fontKey === "times" ? "Georgia, serif" : "Inter, sans-serif";
-      el.style.fontWeight = annot.fontKey === "helvBold" ? "700" : "400";
-      el.textContent = annot.text;
-      el.addEventListener("input", () => { annot.text = el.textContent; });
-      el.addEventListener("focus", () => { pushHistory(); selectAnnot(entry, annot, el); });
+      // Dedicated inner text body so the delete button ("✕") and resize handle
+      // are NEVER inside the contentEditable node!
+      const body = document.createElement("div");
+      body.className = "annot-text-body";
+      body.contentEditable = "true";
+      body.spellcheck = false;
+      body.dataset.placeholder = "Type here…";
+      body.style.fontSize = annot.fontSize * state.scale + "px";
+      body.style.color = annot.color || "#1c2026";
+      const fontDef = FONT_REGISTRY[annot.fontKey] || FONT_REGISTRY.inter;
+      body.style.fontFamily = fontDef.family;
+      body.style.fontWeight = fontDef.weight || "400";
+      body.textContent = annot.text || "";
+
+      let typedYet = false;
+      body.addEventListener("input", () => {
+        if (!typedYet) { pushHistory(); typedYet = true; }
+        annot.text = body.innerText.replace(/\r/g, "");
+      });
+      body.addEventListener("focus", () => {
+        typedYet = false;
+        selectAnnot(entry, annot, el);
+      });
+      body.addEventListener("click", (e) => e.stopPropagation());
+      body.addEventListener("keydown", (e) => {
+        e.stopPropagation();
+        if (e.key === "Escape") {
+          body.blur();
+          el.classList.remove("selected");
+          state.selectedAnnotId = null;
+          contextPanel.hidden = true;
+        }
+      });
+      el.appendChild(body);
     } else if (annot.type === "whiteout") {
       el.style.background = annot.bgColor || "#fff";
     } else {
@@ -502,12 +675,17 @@ const EditTool = (() => {
     }
 
     const del = document.createElement("button");
-    del.className = "delete-handle"; del.type = "button"; del.textContent = "✕";
+    del.className = "delete-handle";
+    del.type = "button";
+    del.contentEditable = "false";
+    del.textContent = "✕";
+    del.title = "Delete (Del)";
     del.addEventListener("pointerdown", (e) => e.stopPropagation());
     del.addEventListener("click", (e) => {
       e.stopPropagation();
       pushHistory();
       state.annotations[entry.id] = state.annotations[entry.id].filter((a) => a.id !== annot.id);
+      if (state.selectedAnnotId === annot.id) state.selectedAnnotId = null;
       el.remove();
       contextPanel.hidden = true;
     });
@@ -515,85 +693,141 @@ const EditTool = (() => {
 
     const resize = document.createElement("div");
     resize.className = "resize-handle";
+    resize.contentEditable = "false";
+    resize.title = "Drag to resize";
     el.appendChild(resize);
 
     wireDrag(el, entry, annot);
     wireResize(resize, el, entry, annot);
-    el.addEventListener("pointerdown", () => selectAnnot(entry, annot, el));
+    el.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      selectAnnot(entry, annot, el);
+    });
+    el.addEventListener("click", (e) => e.stopPropagation());
 
     return el;
   }
 
   function selectAnnot(entry, annot, el) {
-    $$(".annot.selected").forEach((n) => n.classList.remove("selected"));
+    $$(".annot.selected, .pdf-image-hit.selected, .pdf-image-patch.selected").forEach((n) => n.classList.remove("selected"));
     el.classList.add("selected");
     state.selectedAnnotId = annot.id;
+    state.selectedExisting = null;
     showContextPanelFor(annot);
+  }
+
+  function buildFontSelectOptions(currentKey) {
+    const groups = {
+      "Standard PDF": ["helv", "helvBold", "times", "courier", "hand"],
+      "Sans: Swiss & Grotesque": ["inter", "roboto", "arimo", "worksans"],
+      "Sans: Modern & Geometric": ["montserrat", "jost", "dmsans", "plusjakarta"],
+      "Sans: Humanist": ["lato", "firasans"],
+      "Serif: Classic & Book": ["tinos", "ebgaramond", "cormorant", "librebaskerville", "caslon", "lora", "crimson"],
+      "Serif: Editorial & Slab": ["playfair", "bodoni", "fraunces", "besley", "arvo"],
+      "Monospace / Code": ["cousine", "firacode", "ibmplexmono", "spacemono"]
+    };
+
+    let html = "";
+    for (const [groupName, keys] of Object.entries(groups)) {
+      html += `<optgroup label="${groupName}">`;
+      for (const k of keys) {
+        const item = FONT_REGISTRY[k];
+        if (!item) continue;
+        const sel = k === currentKey ? "selected" : "";
+        html += `<option value="${k}" ${sel}>${escapeHtml(item.label)}</option>`;
+      }
+      html += `</optgroup>`;
+    }
+    return html;
   }
 
   function showContextPanelFor(annot) {
     contextPanel.hidden = false;
     if (annot.type === "whiteout") {
-      contextPanel.innerHTML = `<span style="color:var(--ink-soft);font-size:.85rem">Whiteout box selected — drag to move, corner handle to resize, ✕ to remove it.</span>`;
+      contextPanel.innerHTML = `<span class="context-copy">Cover box selected — drag to move, corner handle to resize, or press Delete to remove.</span>`;
       return;
     }
     if (annot.type !== "text") {
-      contextPanel.innerHTML = `<span style="color:var(--ink-soft);font-size:.85rem">Image selected — drag to move, corner handle to resize.</span>`;
+      contextPanel.innerHTML = `<span class="context-copy">Image / Signature selected — drag to move, corner handle to resize, or press Delete to remove.</span>`;
       return;
     }
     contextPanel.innerHTML = `
       <label>Font
         <select id="ctx-font">
-          <option value="helv">Sans</option>
-          <option value="helvBold">Sans Bold</option>
-          <option value="times">Serif</option>
-          <option value="hand">Handwriting</option>
+          ${buildFontSelectOptions(annot.fontKey)}
         </select>
       </label>
       <label>Size <input type="number" id="ctx-size" min="6" max="96" step="1" /></label>
       <label>Color <input type="color" id="ctx-color" /></label>
     `;
-    $("#ctx-font").value = annot.fontKey;
+    $("#ctx-font").value = annot.fontKey in FONT_REGISTRY ? annot.fontKey : "inter";
     $("#ctx-size").value = annot.fontSize;
-    $("#ctx-color").value = annot.color;
+    $("#ctx-color").value = annot.color || "#1c2026";
     $("#ctx-font").addEventListener("change", (e) => {
-      annot.fontKey = e.target.value; renderAll();
+      pushHistory();
+      annot.fontKey = e.target.value;
+      const activeBody = pageScroll.querySelector(`[data-id="${annot.id}"] .annot-text-body`);
+      if (activeBody) {
+        const fontDef = FONT_REGISTRY[annot.fontKey] || FONT_REGISTRY.inter;
+        activeBody.style.fontFamily = fontDef.family;
+        activeBody.style.fontWeight = fontDef.weight || "400";
+      } else {
+        renderAll();
+      }
     });
     $("#ctx-size").addEventListener("input", (e) => {
-      annot.fontSize = Number(e.target.value) || 14; renderAll();
+      annot.fontSize = Math.min(96, Math.max(6, Number(e.target.value) || 14));
+      const activeBody = pageScroll.querySelector(`[data-id="${annot.id}"] .annot-text-body`);
+      if (activeBody) activeBody.style.fontSize = annot.fontSize * state.scale + "px";
     });
+    $("#ctx-size").addEventListener("change", () => pushHistory());
     $("#ctx-color").addEventListener("input", (e) => {
-      annot.color = e.target.value; renderAll();
+      annot.color = e.target.value;
+      const activeBody = pageScroll.querySelector(`[data-id="${annot.id}"] .annot-text-body`);
+      if (activeBody) activeBody.style.color = annot.color;
     });
+    $("#ctx-color").addEventListener("change", () => pushHistory());
   }
 
   function wireDrag(el, entry, annot) {
-    let dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+    let dragging = false, moved = false, pointerId = null, startX = 0, startY = 0, origX = 0, origY = 0;
     el.addEventListener("pointerdown", (e) => {
       if (state.toolMode !== "select" || e.target.closest(".resize-handle") || e.target.closest(".delete-handle")) return;
+      // If clicking inside an already-focused text body, let the user move their text caret
+      const textBody = e.target.closest(".annot-text-body");
+      if (textBody && document.activeElement === textBody) return;
+
       dragging = true;
-      pushHistory();
+      moved = false;
+      pointerId = e.pointerId;
       startX = e.clientX; startY = e.clientY;
       origX = annot.x; origY = annot.y;
-      el.setPointerCapture(e.pointerId);
       e.stopPropagation();
     });
-    el.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging || e.pointerId !== pointerId) return;
       const dx = (e.clientX - startX) / state.scale;
       const dy = (e.clientY - startY) / state.scale;
+      if (!moved && Math.hypot(dx, dy) > 2.5) {
+        pushHistory();
+        moved = true;
+        try { el.setPointerCapture(pointerId); } catch (_) {}
+      }
+      if (!moved) return;
       annot.x = origX + dx; annot.y = origY + dy;
       el.style.left = annot.x * state.scale + "px";
       el.style.top = annot.y * state.scale + "px";
     });
-    el.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("pointerup", (e) => {
+      if (e.pointerId === pointerId) dragging = false;
+    });
   }
 
   function wireResize(handle, el, entry, annot) {
-    let resizing = false, startX = 0, startY = 0, origW = 0, origH = 0;
+    let resizing = false, moved = false, startX = 0, startY = 0, origW = 0, origH = 0;
     handle.addEventListener("pointerdown", (e) => {
       resizing = true;
-      pushHistory();
+      moved = false;
       startX = e.clientX; startY = e.clientY;
       origW = annot.w; origH = annot.h || 24;
       handle.setPointerCapture(e.pointerId);
@@ -603,7 +837,12 @@ const EditTool = (() => {
       if (!resizing) return;
       const dw = (e.clientX - startX) / state.scale;
       const dh = (e.clientY - startY) / state.scale;
-      annot.w = Math.max(20, origW + dw);
+      if (!moved && Math.hypot(dw, dh) > 1) {
+        pushHistory();
+        moved = true;
+      }
+      if (!moved) return;
+      annot.w = Math.max(30, origW + dw);
       el.style.width = annot.w * state.scale + "px";
       if (annot.type === "image" || annot.type === "whiteout") {
         annot.h = Math.max(20, origH + dh);
@@ -616,81 +855,63 @@ const EditTool = (() => {
     handle.addEventListener("pointerup", () => { resizing = false; });
   }
 
-
-  /* ---------------- Existing PDF text editing ----------------
-     We never redraw the whole page.  An existing text item is replaced
-     only inside its own bounding box at export time.  That keeps every
-     other glyph, weight, spacing, line and graphic exactly as supplied by
-     the original PDF.  The replacement font is inferred from pdf.js's
-     font name and sized from the original text transform. */
   function inferFontKey(fontName = "") {
     const n = String(fontName || "").toLowerCase();
-    const bold = /bold|black|heavy|demi|semibold/.test(n);
-    const italic = /italic|oblique/.test(n);
-    // Prefer explicit Calibri/Carlito names first. Some PDFs expose an opaque
-    // internal font id while pdf.js fallbackName may misleadingly say Times-Roman.
-    // For resume-style sans text, Calibri is the most common match here.
-    if (/calibri|carlito/.test(n)) {
-      if (bold && italic) return "carlitoBoldItalic";
-      if (bold) return "carlitoBold";
-      if (italic) return "carlitoItalic";
-      return "carlito";
-    }
-    if (/times|new\s*roman|georgia|cambria|garamond/.test(n)) return "times";
-    if (/\bserif\b/.test(n) && !/sans[- ]?serif/.test(n)) return "times";
-    if (/courier|consolas|mono/.test(n)) return "courier";
+    const bold = /bold|black|heavy|demi|semibold|extrabold|[6789]00/i.test(n);
+    if (/times|new\s*roman|georgia|cambria|garamond/.test(n)) return "tinos";
+    if (/\bserif\b/.test(n) && !/sans[- ]?serif/.test(n)) return "tinos";
+    if (/courier|consolas|mono/.test(n)) return "cousine";
+    if (/roboto/.test(n)) return "roboto";
+    if (/montserrat|gotham/.test(n)) return "montserrat";
+    if (/futura|jost/.test(n)) return "jost";
+    if (/inter/.test(n)) return "inter";
+    if (/calibri|carlito/.test(n)) return "arimo";
     if (/arial|helvetica|liberation\s*sans|sans/.test(n)) {
-      if (bold && italic) return "helvBoldOblique";
-      if (bold) return "helvBold";
-      if (italic) return "helvOblique";
-      return "helv";
+      return bold ? "helvBold" : "arimo";
     }
-    // Calibri/Carlito family. This is also the safe fallback for opaque
-    // embedded font identifiers when font bytes cannot be recovered.
-    if (bold && italic) return "carlitoBoldItalic";
-    if (bold) return "carlitoBold";
-    if (italic) return "carlitoItalic";
-    return "carlito";
+    return bold ? "helvBold" : "inter";
+  }
+
+  function detectBoldFromFontMetadata(familyEvidence, parsedFont, pdfStyle) {
+    if (/bold|black|heavy|demi|semibold|extrabold|medium|-b\b|_b\b/i.test(familyEvidence)) {
+      return true;
+    }
+    if (parsedFont) {
+      const weightClass = parsedFont["OS/2"]?.usWeightClass || parsedFont.usWeightClass || 0;
+      if (weightClass >= 600) return true;
+      const psName = String(parsedFont.postscriptName || parsedFont.fullName || parsedFont.subfamilyName || "");
+      if (/bold|black|heavy|demi|semibold/i.test(psName)) return true;
+      if (parsedFont.head?.macStyle && (parsedFont.head.macStyle & 1)) return true;
+    }
+    if (pdfStyle?.fontWeight && (Number(pdfStyle.fontWeight) >= 600 || /bold/i.test(String(pdfStyle.fontWeight)))) {
+      return true;
+    }
+    return false;
   }
 
   async function discoverTextItems(entry) {
     if (state.existingTextItems[entry.id]?.length) return state.existingTextItems[entry.id];
     const page = await state.scratchPdfjsDoc.getPage(entry.pageIndex + 1);
-    // disableCombineTextItems is intentionally true: pdf.js's default
-    // combining heuristic merges nearby text runs that sit on the same
-    // line — including runs that use different fonts, weights or sizes
-    // (e.g. a bold job title followed by a plain date on the same row) —
-    // and reports the *combined* run under a single style. That's what
-    // was making an edited date appear in the wrong, oversized, bold
-    // font: it had inherited the job title's styling. Disabling combining
-    // means every item keeps its own exact font/size, at the cost of a
-    // line occasionally being split into a couple of separately-clickable
-    // pieces where its styling actually changes.
     const content = await page.getTextContent({ normalizeWhitespace: false, disableCombineTextItems: true });
-    // pdf.js text positions are in PDF space: y measured bottom-up from the
-    // page's bottom edge. Every on-screen position in this app (canvas,
-    // overlays, annotations) is top-down instead, so every item's baseline
-    // has to be flipped against the page height before it's usable as a
-    // CSS "top" value. Skipping this flip was the bug: it made each hit
-    // box land as far below its real line as it should have landed above
-    // it (and vice versa), so clicking one line opened the editor over an
-    // unrelated line elsewhere on the page.
     const { height: ph } = pageDispSize(entry);
-    const items = [];
+    const rawItems = [];
+
     for (let i = 0; i < content.items.length; i++) {
       const item = content.items[i];
-      const text = (item.str || "");
+      const text = item.str || "";
       if (!text.trim() || !item.transform) continue;
+
       const fs = Math.min(96, Math.max(4, Math.hypot(item.transform[0], item.transform[1])));
       const angle = Math.atan2(item.transform[1], item.transform[0]);
-      // The editor currently handles horizontal text as Sejda-style inline replacement.
       if (Math.abs(angle) > 0.08) continue;
+
       const x = item.transform[4];
-      const baselineY = item.transform[5]; // distance up from the page's bottom edge
-      const ascent = fs * 0.88;
+      const baselineY = item.transform[5];
+      const ascent = fs * 0.82;
       const h = Math.max(item.height || fs * 1.15, fs * 1.05);
-      const y = (ph - baselineY) - ascent; // flipped: distance down from the page's top edge
-      const w = Math.max(item.width || 1, 2) + 2; // a hair of breathing room so glyph edges never clip
+      const y = (ph - baselineY) - ascent;
+      const w = Math.max(item.width || 1, 2);
+
       let pdfFont = null;
       try { pdfFont = item.fontName ? page.commonObjs.get(item.fontName) : null; } catch (_) {}
       const rawNames = [item.fontName, pdfFont?.name, pdfFont?.loadedName].filter(Boolean).join(" ");
@@ -700,71 +921,68 @@ const EditTool = (() => {
       const pdfStyle = content.styles?.[item.fontName] || null;
       const pdfFamily = pdfStyle?.fontFamily || pdfFont?.fallbackName || pdfFont?.name || "";
 
-      // PDF.js often exposes only a generic fallback family ("serif",
-      // "sans-serif") for subsetted/CID fonts. When the converted font bytes
-      // are available, ask fontkit for the actual family metadata instead of
-      // trusting that generic CSS fallback. This is the key distinction between
-      // a document-aware renderer and a hard-coded resume-specific renderer.
       let embeddedFontFamily = "";
       let embeddedFontSubfamily = "";
+      let parsedFont = null;
       try {
         if (fontData && window.fontkit?.create) {
-          const parsedFont = window.fontkit.create(fontData instanceof Uint8Array ? fontData : new Uint8Array(fontData));
+          parsedFont = window.fontkit.create(fontData instanceof Uint8Array ? fontData : new Uint8Array(fontData));
           embeddedFontFamily = parsedFont.familyName || parsedFont.fullName || "";
           embeddedFontSubfamily = parsedFont.subfamilyName || "";
         }
       } catch (_) {}
 
       const familyEvidence = `${embeddedFontFamily} ${embeddedFontSubfamily} ${realName} ${pdfFont?.name || ""} ${pdfFont?.loadedName || ""} ${pdfFamily}`;
+      const isBold = detectBoldFromFontMetadata(familyEvidence, parsedFont, pdfStyle);
+      const isItalic = /italic|oblique/i.test(familyEvidence) || Boolean(parsedFont?.head?.macStyle && (parsedFont.head.macStyle & 2));
       const fontKey = inferFontKey(familyEvidence);
 
-      // browserFamily is derived from explicit font evidence only. Generic
-      // pdf.js values such as "serif" must never turn a Calibri/Carlito PDF
-      // into a Georgia replacement.
-      const explicitFamilyEvidence = `${embeddedFontFamily} ${embeddedFontSubfamily} ${realName} ${pdfFont?.name || ""} ${pdfFont?.loadedName || ""}`;
-      const browserFamily = /times(?:new\s*roman)?|georgia|cambria|garamond/i.test(explicitFamilyEvidence)
-        ? "Georgia, 'Times New Roman', serif"
-        : /courier|consolas|mono/i.test(explicitFamilyEvidence)
-          ? "'Courier New', monospace"
-          : /arial|helvetica|liberation\s*sans/i.test(explicitFamilyEvidence)
-            ? "Arial, Helvetica, sans-serif"
-            : /calibri|carlito/i.test(explicitFamilyEvidence)
-              ? "Carlito, Calibri, Arial, Helvetica, sans-serif"
-              : fontKey === "times"
-                ? "Georgia, 'Times New Roman', serif"
-                : fontKey === "courier"
-                  ? "'Courier New', monospace"
-                  : fontKey === "helv" || fontKey === "helvBold" || fontKey === "helvOblique" || fontKey === "helvBoldOblique"
-                    ? "Arial, Helvetica, sans-serif"
-                    : "Carlito, Calibri, Arial, Helvetica, sans-serif";
-      items.push({
+      rawItems.push({
         id: "txt-" + i,
         text,
         x, y, w, h,
         fontSize: fs,
         fontKey,
+        isBold,
+        isItalic,
         fontName: item.fontName || "",
         pdfFamily,
         embeddedFontFamily,
         embeddedFontSubfamily,
-        browserFamily,
+        browserFamily: (FONT_REGISTRY[fontKey] || FONT_REGISTRY.inter).family,
         fontData,
         baselineY,
       });
     }
-    state.existingTextItems[entry.id] = items;
-    return items;
+
+    const merged = [];
+    for (const cur of rawItems) {
+      const prev = merged[merged.length - 1];
+      if (prev) {
+        const sameBaseline = Math.abs(prev.baselineY - cur.baselineY) <= Math.max(1.8, prev.fontSize * 0.28);
+        const sameSize = Math.abs(prev.fontSize - cur.fontSize) <= Math.max(0.4, prev.fontSize * 0.1);
+        const sameFont = (prev.fontName && cur.fontName && prev.fontName === cur.fontName) ||
+                         (prev.fontKey === cur.fontKey && prev.isBold === cur.isBold && prev.isItalic === cur.isItalic);
+        const gap = cur.x - (prev.x + prev.w);
+        const maxWordGap = Math.max(4.0, prev.fontSize * 0.45);
+        if (sameBaseline && sameSize && sameFont && gap >= -3 && gap <= maxWordGap) {
+          const needsSpace = !/[\s-]$/.test(prev.text) && !/^[\s.,;:!?)]/.test(cur.text) && gap > Math.max(0.8, prev.fontSize * 0.14);
+          prev.text = prev.text + (needsSpace ? " " : "") + cur.text;
+          const newRight = Math.max(prev.x + prev.w, cur.x + cur.w);
+          prev.x = Math.min(prev.x, cur.x);
+          prev.w = newRight - prev.x;
+          prev.y = Math.min(prev.y, cur.y);
+          prev.h = Math.max(prev.h, cur.h);
+          continue;
+        }
+      }
+      merged.push({ ...cur, w: cur.w + 1 });
+    }
+
+    state.existingTextItems[entry.id] = merged;
+    return merged;
   }
 
-  /* ---------------- Existing PDF image discovery ----------------
-     Every image draw op places a unit square [0,1]x[0,1] transformed by
-     whatever the current transformation matrix is at that point in the
-     content stream — so walking the operator list while tracking the CTM
-     (through save/restore, cm, and nested Form XObjects, exactly the way
-     our own baked/rotated pages are stored) gives an accurate bounding box
-     for each image without needing to touch pdf-lib at all. Tiny images
-     (bullets, icons, dividers) are skipped so only meaningful pictures —
-     like a profile photo — become clickable. */
   function matMul(A, B) {
     const [a1, b1, c1, d1, e1, f1] = A, [a2, b2, c2, d2, e2, f2] = B;
     return [
@@ -793,14 +1011,11 @@ const EditTool = (() => {
   }
 
   async function sampleBackgroundColor(entry, x, y, w, h, pad = 4) {
-    // Estimate the background from small patches immediately outside each
-    // edge. Using four local patches instead of a large ring prevents a
-    // nearby white page region from winning when the target sits inside a
-    // colored sidebar/card.
     try {
       const visible = visiblePageCanvases.get(entry.id);
       const canvas = visible || await getPageAnalysisCanvas(entry);
-      const factor = visible ? state.scale : (state.pageAnalysisScales[entry.id] || 4);
+      const { width: pageW } = pageDispSize(entry);
+      const factor = visible ? (canvas.width / pageW) : (state.pageAnalysisScales[entry.id] || 4);
       const ctx = canvas.getContext("2d", { willReadFrequently: true });
       const sx = x * factor, sy = y * factor, sw = Math.max(1, w * factor), sh = Math.max(1, h * factor);
       const thickness = Math.max(2, Math.min(6, pad * factor));
@@ -822,7 +1037,6 @@ const EditTool = (() => {
       }
       if (!samples.length) return "#ffffff";
 
-      // Quantize and choose the most locally stable fill.
       const counts = new Map();
       for (const [r, g, b] of samples) {
         const qr = Math.round(r / 4) * 4, qg = Math.round(g / 4) * 4, qb = Math.round(b / 4) * 4;
@@ -838,14 +1052,11 @@ const EditTool = (() => {
   }
 
   async function sampleTextColor(entry, item, bgColor) {
-    // Recover the actual source ink colour from a high-resolution render of
-    // the untouched PDF page. Sampling at 4x avoids the common PDF.js
-    // anti-aliasing failure where a black font has no pure-black pixels at
-    // 100% and gets incorrectly classified as gray.
     try {
       const visible = visiblePageCanvases.get(entry.id);
       const canvas = visible || await getPageAnalysisCanvas(entry);
-      const factor = visible ? state.scale : (state.pageAnalysisScales[entry.id] || 4);
+      const { width: pageW } = pageDispSize(entry);
+      const factor = visible ? (canvas.width / pageW) : (state.pageAnalysisScales[entry.id] || 4);
       const x = Math.max(0, Math.floor(item.x * factor));
       const y = Math.max(0, Math.floor(item.y * factor));
       const w = Math.min(canvas.width - x, Math.ceil(item.w * factor));
@@ -871,9 +1082,6 @@ const EditTool = (() => {
 
       if (!pixels.length) return "#000000";
 
-      // Use the strongest-contrast tail, not the most frequent antialiased
-      // pixels. This is robust for black, dark gray, dark blue, white-on-dark,
-      // and other high-contrast text.
       pixels.sort((a, b) => b.contrast - a.contrast);
       const take = Math.max(8, Math.ceil(pixels.length * 0.08));
       const core = pixels.slice(0, take);
@@ -885,13 +1093,8 @@ const EditTool = (() => {
       }
       let r = sr / sw, g = sg / sw, b = sb / sw;
 
-      // Neutral near-black source text should stay truly black. This also
-      // removes the last 20–60 RGB "washed gray" artefact from small fonts.
       const max = Math.max(r, g, b), min = Math.min(r, g, b);
       if (max < 55 && (max - min) < 10) return "#000000";
-
-      // Snap very light near-white text to white when the source is on a dark
-      // background; otherwise preserve the measured colour.
       if (min > 220 && (max - min) < 14) return "#ffffff";
       return rgbToHex(r, g, b);
     } catch (_) {
@@ -933,9 +1136,6 @@ const EditTool = (() => {
           const minX = Math.min(...xs), maxX = Math.max(...xs);
           const minYup = Math.min(...ys), maxYup = Math.max(...ys);
           const w = maxX - minX, h = maxYup - minYup;
-          // Small raster icons (email, phone, pin, LinkedIn, etc.) are real
-          // PDF image objects too, so they must remain selectable. Ignore
-          // only sub-4pt noise such as tiny rendering artifacts.
           if (w < 4 || h < 4) continue;
           items.push({ id: "img-" + i, x: minX, y: ph - maxYup, w, h });
         }
@@ -960,8 +1160,9 @@ const EditTool = (() => {
       const edits = state.existingImageEdits[entry.id] || {};
 
       const showImageContext = async (item, hit, existingEdit = null, knownBg = null) => {
-        $$(".pdf-image-hit.selected, .pdf-image-patch.selected").forEach((n) => n.classList.remove("selected"));
+        $$(".annot.selected, .pdf-image-hit.selected, .pdf-image-patch.selected").forEach((n) => n.classList.remove("selected"));
         hit.classList.add("selected");
+        state.selectedAnnotId = null;
         state.selectedExisting = { type: "image", entryId: entry.id, itemId: item.id };
 
         const bgColor = knownBg || existingEdit?.bgColor || await sampleBackgroundColor(entry, item.x, item.y, item.w, item.h, Math.min(5, Math.max(2, Math.min(item.w, item.h) / 3)));
@@ -1065,14 +1266,44 @@ const EditTool = (() => {
     });
   }
 
+  function getTextLineCluster(entry, target) {
+    const items = state.existingTextItems[entry.id] || [];
+    const cy = target.y + target.h / 2;
+    const yTol = Math.max(2, target.fontSize * 0.45);
+    const candidates = items
+      .filter((it) => Math.abs((it.y + it.h / 2) - cy) <= yTol)
+      .filter((it) => Math.abs((it.fontSize || target.fontSize) - target.fontSize) <= Math.max(0.35, target.fontSize * 0.08))
+      .filter((it) => {
+        if (Boolean(it.isBold) !== Boolean(target.isBold)) return false;
+        const a = String(it.fontKey || it.fontName || "").toLowerCase();
+        const b = String(target.fontKey || target.fontName || "").toLowerCase();
+        return !a || !b || a === b;
+      })
+      .sort((a, b) => a.x - b.x);
+
+    if (!candidates.length) return [target];
+
+    const idx = Math.max(0, candidates.findIndex((it) => it.id === target.id));
+    const gapLimit = Math.max(2.5, target.fontSize * 0.28);
+    let left = idx, right = idx;
+    while (left > 0) {
+      const a = candidates[left - 1], b = candidates[left];
+      if (b.x - (a.x + a.w) > gapLimit) break;
+      left--;
+    }
+    while (right < candidates.length - 1) {
+      const a = candidates[right], b = candidates[right + 1];
+      if (b.x - (a.x + a.w) > gapLimit) break;
+      right++;
+    }
+    return candidates.slice(left, right + 1);
+  }
+
   function clearActiveTextEditor(commit = true) {
     const active = state.activeTextEdit;
     if (!active) return;
     if (commit && active.input) {
-      const value = active.input.isContentEditable ? active.input.textContent : active.input.value;
-      // If this was already an edited item, keeping the same value must keep
-      // the edit record — otherwise pressing Enter a second time would
-      // silently restore the original PDF text.
+      const value = "value" in active.input ? active.input.value : active.input.textContent;
       if (value !== active.originalText || active.hadExistingEdit) {
         state.existingTextEdits[active.entry.id][active.item.id] = {
           ...active.editMeta,
@@ -1096,27 +1327,35 @@ const EditTool = (() => {
     return measureCtx.measureText(text || " ").width;
   }
 
-  // Find the amount of horizontal space actually available for an edited PDF
-  // text item before the next visual text object on the same baseline. This
-  // prevents longer replacements such as "Sr. Technical Recruiter" from
-  // colliding with the following employer/company text.
-  function getInlineEditBounds(entry, item) {
+  function getInlineEditBounds(entry, item, clusterItems = null) {
     const items = state.existingTextItems[entry.id] || [];
+    const cluster = clusterItems || getTextLineCluster(entry, item);
+    const clusterIds = new Set(cluster.map((c) => c.id));
+    if (item.id) clusterIds.add(item.id);
+    if (item.itemId) clusterIds.add(item.itemId);
+
+    const clusterLeft = Math.min(item.x, ...cluster.map((c) => c.x));
+    const clusterRight = Math.max(item.x + item.w, ...cluster.map((c) => c.x + c.w));
+    const clusterSpanW = Math.max(item.w, clusterRight - clusterLeft);
+
     const cy = item.y + item.h / 2;
     const yTol = Math.max(2.5, item.fontSize * 0.65);
-    // Do not require the next object to share the same font. PDF resumes and
-    // forms commonly place a bold title on the left and a differently-sized
-    // date/value on the right. That filter caused longer replacements to be
-    // clipped at the original fragment width.
     const sameLine = items
-      .filter((it) => it.id !== item.id)
+      .filter((it) => !clusterIds.has(it.id))
       .filter((it) => Math.abs((it.y + it.h / 2) - cy) <= yTol)
       .sort((a, b) => a.x - b.x);
-    const selfRight = item.x + item.w;
-    const next = sameLine.find((it) => it.x >= selfRight - 0.5);
+
+    const next = sameLine.find((it) => it.x >= clusterRight - 0.5);
     const pageWidth = pageDispSize(entry).width;
-    const right = next ? Math.max(selfRight, next.x - 1.5) : pageWidth - 1.5;
-    return { next, maxWidth: Math.max(item.w, right - item.x), right };
+    const right = next ? Math.max(clusterRight, next.x - 1.5) : pageWidth - 1.5;
+    return {
+      next,
+      clusterLeft,
+      clusterRight,
+      clusterSpanW,
+      maxWidth: Math.max(clusterSpanW, right - clusterLeft),
+      right,
+    };
   }
 
   function getTextClusterText(entry, target) {
@@ -1136,80 +1375,57 @@ const EditTool = (() => {
   }
 
   function awaitNextRender() {
-    // renderAll is async; deliberately kick it after the edit record has been
-    // committed so the visible patch is built from the new value immediately.
     renderAll().catch((err) => console.error("Could not refresh text edit", err));
   }
 
   function beginExistingTextEdit(entry, item, hit, overlay) {
-    // Commit any still-open edit first, so the history snapshot below
-    // reflects that committed change — otherwise undoing this new edit
-    // would also silently discard the previous one.
     clearActiveTextEditor(true);
     pushHistory();
-    const input = document.createElement("div");
-    input.className = "existing-text-editor";
-    input.contentEditable = "true";
-    input.setAttribute("role", "textbox");
+
     const edit = state.existingTextEdits[entry.id][item.id];
     const originalItem = state.existingTextItems[entry.id]?.find((x) => x.id === item.id) || item;
     const clusterText = getTextClusterText(entry, originalItem);
     const originalText = edit?.originalText || clusterText || originalItem.text;
-    input.textContent = edit?.text ?? originalText;
 
-    const { fontWeight, fontStyle, fontFamily } = fontCssFor(item);
-    const fontSizePx = item.fontSize * state.scale;
-    const cssFont = `${fontStyle} ${fontWeight} ${fontSizePx}px ${fontFamily}`;
-    const inlineBounds = getInlineEditBounds(entry, item);
-    const maxInlineWidthPx = Math.max(item.w, inlineBounds.maxWidth) * state.scale;
-    const minWidthPx = Math.max(item.w, 24) * state.scale;
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "existing-text-editor";
+    input.value = edit?.text ?? originalText;
 
-    input.style.left = (item.x * state.scale) + "px";
-    input.style.top = (item.y * state.scale) + "px";
-    input.style.height = Math.max(item.h, item.fontSize * 1.25) * state.scale + "px";
+    const { fontWeight, fontStyle, fontFamily } = fontCssFor(originalItem);
+    const fontSizePx = originalItem.fontSize * state.scale;
+    const liveCluster = getTextLineCluster(entry, originalItem);
+    const clusterW = Math.max(originalItem.w, Math.max(...liveCluster.map((it) => it.x + it.w)) - Math.min(...liveCluster.map((it) => it.x)));
+    const minWidthPx = Math.max(clusterW, 30) * state.scale;
+
+    input.style.left = (originalItem.x * state.scale) + "px";
+    input.style.top = (originalItem.y * state.scale - 2) + "px";
+    input.style.height = Math.max(originalItem.h, originalItem.fontSize * 1.3) * state.scale + "px";
     input.style.fontSize = fontSizePx + "px";
     input.style.fontWeight = fontWeight;
     input.style.fontStyle = fontStyle;
     input.style.fontFamily = fontFamily;
-    input.style.lineHeight = "1.05";
-    input.style.color = "#111";
-    input.style.background = "rgba(255,255,255,.98)";
-    input.style.border = "1px solid var(--accent)";
-    input.style.padding = "0 1px";
+    input.style.lineHeight = "1.1";
+    input.style.color = "#111111";
+    input.style.background = "#ffffff";
+    input.style.padding = "0 4px";
     input.style.margin = "0";
-    input.style.resize = "none";
-    input.style.overflow = "hidden"; // single-line contenteditable: never show native textarea scrollbars
+    input.style.border = "none";
     input.spellcheck = false;
 
-    // Grow the box to fit whatever's typed, instead of clipping or
-    // silently horizontal-scrolling the text out of view (which is what
-    // made an edit look like garbled, truncated text sitting over the
-    // wrong content).
     function grow() {
-      const text = input.textContent || "";
-      const measured = measureTextWidthPx(text, `${fontStyle} ${fontWeight} ${fontSizePx}px ${fontFamily}`);
-      // Never clip the active editor. It may temporarily extend into blank
-      // page space while the user types; the committed renderer performs the
-      // real collision-safe fit against the next PDF object.
-      input.style.fontSize = fontSizePx + "px";
-      input.style.width = Math.max(minWidthPx, measured + 12) + "px";
+      const text = input.value || "";
+      const curFont = fontCssFor(originalItem);
+      const measured = measureTextWidthPx(text, `${curFont.fontStyle} ${curFont.fontWeight} ${fontSizePx}px ${curFont.fontFamily}`);
+      input.style.width = Math.max(minWidthPx, measured + 18) + "px";
     }
     grow();
 
-    // Mask the ORIGINAL PDF glyphs while the user is typing. A PDF can split
-    // one visual word/label into several text items (for example "Project"
-    // and "Coordinator"). The editor must hide the whole contiguous source
-    // run, otherwise the tail of the neighbouring fragment remains visible
-    // behind the replacement ("Project Manager" + "tor").
-    //
-    // This mask is intentionally a LIVE-preview-only layer. The export path
-    // continues to use renderEditedTextRegion(), so this does not change the
-    // proven PDF output behaviour.
-    const liveCluster = getTextLineCluster(entry, item);
     const liveMaskX = Math.max(0, Math.min(...liveCluster.map((it) => it.x)) - 1.5);
     const liveMaskRight = Math.max(...liveCluster.map((it) => it.x + it.w)) + 1.5;
     const liveMaskY = Math.max(0, Math.min(...liveCluster.map((it) => it.y)) - 1.5);
     const liveMaskBottom = Math.max(...liveCluster.map((it) => it.y + it.h)) + 1.5;
+
     const liveMask = document.createElement("div");
     liveMask.className = "existing-text-live-mask";
     liveMask.style.left = liveMaskX * state.scale + "px";
@@ -1217,27 +1433,44 @@ const EditTool = (() => {
     liveMask.style.width = Math.max(1, liveMaskRight - liveMaskX) * state.scale + "px";
     liveMask.style.height = Math.max(1, liveMaskBottom - liveMaskY) * state.scale + "px";
     liveMask.style.background = edit?.bgColor || "#ffffff";
+
     overlay.appendChild(liveMask);
     overlay.appendChild(input);
     hit.classList.add("editing");
-    ensureBrowserFontFace(item).then(() => {
-      if (state.activeTextEdit?.input !== input) return;
-      const next = fontCssFor(item);
-      input.style.fontFamily = next.fontFamily;
-      input.style.fontWeight = next.fontWeight;
-      input.style.fontStyle = next.fontStyle;
-      grow();
-    });
-    state.activeTextEdit = { entry, item, hit, input, liveMask, originalText, hadExistingEdit: !!edit, editMeta: edit || {
-      x: item.x, y: item.y, w: item.w, h: item.h, fontSize: item.fontSize, fontKey: item.fontKey,
-      fontName: item.fontName, fontFamily: item.fontFamily, baselineY: item.baselineY, originalText,
-      clusterText: originalText, originalX: item.x, originalY: item.y, originalW: item.w, originalH: item.h,
-      textColor: null, bgColor: null,
-    } };
-    // Capture the original text/background appearance once, from the rendered PDF.
-    // This is analysis only; the exported PDF remains vector/native.
-    sampleBackgroundColor(entry, item.x, item.y, item.w, item.h).then(async (bgColor) => {
-      const textColor = await sampleTextColor(entry, item, bgColor);
+
+    state.activeTextEdit = {
+      entry,
+      item: originalItem,
+      hit,
+      input,
+      liveMask,
+      originalText,
+      hadExistingEdit: !!edit,
+      editMeta: edit || {
+        x: originalItem.x,
+        y: originalItem.y,
+        w: clusterW,
+        h: originalItem.h,
+        fontSize: originalItem.fontSize,
+        fontKey: originalItem.fontKey,
+        isBold: Boolean(originalItem.isBold),
+        isItalic: Boolean(originalItem.isItalic),
+        fontName: originalItem.fontName,
+        fontFamily: originalItem.fontFamily,
+        baselineY: originalItem.baselineY,
+        originalText,
+        clusterText: originalText,
+        originalX: originalItem.x,
+        originalY: originalItem.y,
+        originalW: clusterW,
+        originalH: originalItem.h,
+        textColor: null,
+        bgColor: null,
+      }
+    };
+
+    sampleBackgroundColor(entry, originalItem.x, originalItem.y, clusterW, originalItem.h).then(async (bgColor) => {
+      const textColor = await sampleTextColor(entry, originalItem, bgColor);
       if (state.activeTextEdit?.input !== input) return;
       state.activeTextEdit.editMeta.bgColor = bgColor;
       state.activeTextEdit.editMeta.textColor = textColor;
@@ -1245,20 +1478,18 @@ const EditTool = (() => {
       input.style.color = textColor;
       liveMask.style.background = bgColor;
     });
-    input.focus();
-    // A click on an existing PDF text object should behave like a normal PDF
-    // editor: select the whole logical text run so typing replaces it instead
-    // of accidentally appending/replacing only one internal PDF fragment.
-    const selectAllEditorText = () => {
+
+    input.addEventListener("pointerdown", (e) => e.stopPropagation());
+    input.addEventListener("mousedown", (e) => e.stopPropagation());
+    input.addEventListener("click", (e) => e.stopPropagation());
+
+    requestAnimationFrame(() => {
       input.focus();
-      const range = document.createRange();
-      range.selectNodeContents(input);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-    };
-    selectAllEditorText();
+      input.select();
+    });
+
     input.addEventListener("input", grow);
+
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -1270,11 +1501,7 @@ const EditTool = (() => {
         renderAll();
       }
     });
-    input.addEventListener("paste", (e) => {
-      e.preventDefault();
-      const text = (e.clipboardData || window.clipboardData).getData("text/plain");
-      document.execCommand("insertText", false, text.replace(/[\r\n]+/g, " "));
-    });
+
     input.addEventListener("blur", () => {
       if (state.activeTextEdit?.input === input) {
         clearActiveTextEditor(true);
@@ -1284,23 +1511,34 @@ const EditTool = (() => {
   }
 
   function fontCssFor(item) {
-    const key = String(item.fontKey || "carlito");
-    const fontWeight = /Bold/.test(key) ? "700" :  /Black|Heavy|Demi|SemiBold/i.test(item.pdfFamily || "") ? "700" : "400";
-    const fontStyle = /Oblique|Italic/.test(key) || /italic|oblique/i.test(item.pdfFamily || "") ? "italic" : "normal";
+    const key = String(item.fontKey || "inter");
+    const reg = FONT_REGISTRY[key] || FONT_REGISTRY.inter;
+    const isBold = Boolean(
+      item.isBold ||
+      /Bold|Black|Heavy|Demi|SemiBold/i.test(key) ||
+      /Bold|Black|Heavy|Demi|SemiBold/i.test(item.pdfFamily || "") ||
+      /Bold|Black|Heavy|Demi|SemiBold/i.test(item.embeddedFontSubfamily || "") ||
+      /Bold|Black|Heavy|Demi|SemiBold/i.test(item.embeddedFontFamily || "")
+    );
+    const isItalic = Boolean(
+      item.isItalic ||
+      /Oblique|Italic/i.test(key) ||
+      /Oblique|Italic/i.test(item.pdfFamily || "") ||
+      /Oblique|Italic/i.test(item.embeddedFontSubfamily || "")
+    );
+    const fontWeight = isBold ? "700" : (reg.weight || "400");
+    const fontStyle = isItalic ? "italic" : "normal";
     const fontFamily = item.browserFontFaceFamily
-      ? `'${item.browserFontFaceFamily}', ${item.browserFamily || "Calibri, Carlito, Arial, Helvetica, sans-serif"}`
-      : (item.browserFamily || "Calibri, Carlito, Arial, Helvetica, sans-serif");
-    return { fontWeight, fontStyle, fontFamily };
+      ? `'${item.browserFontFaceFamily}', ${reg.family}`
+      : reg.family;
+    return { fontWeight, fontStyle, fontFamily, isBold, isItalic };
   }
 
   async function ensureBrowserFontFace(item, text = "") {
-    // Use the PDF.js-resolved font ONLY inside the browser canvas renderer.
-    // We never embed this font back into the PDF. This gives us the closest
-    // possible visual match to the source document while avoiding the CID/
-    // subset-font encoding problems that occur when pdf-lib writes new text
-    // with the source PDF font.
-    if (item.browserFontFaceFamily) return item.browserFontFaceFamily;
-    if (!item.fontData || typeof FontFace === "undefined" || !document.fonts) return null;
+    if (!item.fontData || typeof FontFace === "undefined" || !document.fonts) {
+      item.browserFontFaceFamily = null;
+      return null;
+    }
 
     try {
       let bytes;
@@ -1308,35 +1546,45 @@ const EditTool = (() => {
       else if (item.fontData instanceof ArrayBuffer) bytes = new Uint8Array(item.fontData);
       else if (item.fontData?.buffer instanceof ArrayBuffer) bytes = new Uint8Array(item.fontData.buffer);
       else bytes = new Uint8Array(item.fontData);
-      if (!bytes?.byteLength) return null;
+      if (!bytes?.byteLength) {
+        item.browserFontFaceFamily = null;
+        return null;
+      }
 
-      // A subsetted font may not contain newly typed characters. Do not use it
-      // for a replacement when even one code point is missing; fall back to a
-      // known Unicode-compatible family instead.
       if (text && window.fontkit?.create) {
         try {
           const parsed = window.fontkit.create(bytes);
           for (const ch of [...String(text)]) {
+            if (ch === " ") continue;
             const cp = ch.codePointAt(0);
-            if (cp != null && !parsed.hasGlyphForCodePoint(cp)) return null;
+            if (cp != null && !parsed.hasGlyphForCodePoint(cp)) {
+              item.browserFontFaceFamily = null;
+              return null;
+            }
           }
-        } catch (_) {
-          // Coverage analysis is best-effort; FontFace.load below remains the
-          // final capability check.
-        }
+        } catch (_) {}
       }
+
+      const isBold = Boolean(
+        item.isBold ||
+        /Bold|Black|Heavy|Demi|SemiBold/i.test(item.fontKey || item.pdfFamily || item.embeddedFontSubfamily || "")
+      );
+      const isItalic = Boolean(
+        item.isItalic ||
+        /Italic|Oblique/i.test(item.fontKey || item.pdfFamily || item.embeddedFontSubfamily || "")
+      );
+      const weight = isBold ? "700" : "400";
+      const style = isItalic ? "italic" : "normal";
 
       const keyBase = String(item.fontName || item.embeddedFontFamily || "pdf-font")
         .replace(/[^a-z0-9_-]/gi, "_").slice(0, 40);
-      const key = `PdfSourceFont_${keyBase}_${bytes.byteLength}`;
+      const key = `PdfSourceFont_${keyBase}_${bytes.byteLength}_${weight}_${style}`;
       if (browserFontFaceCache.has(key)) {
         item.browserFontFaceFamily = key;
         return key;
       }
 
       const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-      const weight = /Bold|Black|Heavy|Demi|SemiBold/i.test(item.fontKey || item.pdfFamily || "") ? "700" : "400";
-      const style = /Italic|Oblique/i.test(item.fontKey || item.pdfFamily || "") ? "italic" : "normal";
       const face = new FontFace(key, buffer, { weight, style });
       const loaded = await face.load();
       document.fonts.add(loaded);
@@ -1344,12 +1592,11 @@ const EditTool = (() => {
       item.browserFontFaceFamily = key;
       return key;
     } catch (_) {
+      item.browserFontFaceFamily = null;
       return null;
     }
   }
 
-  /** A plain, non-editable button that sits invisibly over an unedited
-   *  piece of original PDF text — click it to open the editor. */
   function renderTextHit(entry, item, overlay) {
     const hit = document.createElement("button");
     hit.type = "button";
@@ -1360,32 +1607,97 @@ const EditTool = (() => {
     hit.style.top = item.y * state.scale + "px";
     hit.style.width = Math.max(item.w, 3) * state.scale + "px";
     hit.style.height = Math.max(item.h, item.fontSize) * state.scale + "px";
+    hit.addEventListener("pointerdown", (e) => e.stopPropagation());
     hit.addEventListener("click", (e) => {
       e.stopPropagation();
+      state.selectedAnnotId = null;
+      contextPanel.hidden = true;
       state.selectedExisting = { type: "text", entryId: entry.id, itemId: item.id };
       beginExistingTextEdit(entry, item, hit, overlay);
     });
     return hit;
   }
 
-  /** Once a piece of original text has been edited, show the *result*
-   *  right there in the live preview — a white patch with the new text —
-   *  instead of silently doing nothing until the file is downloaded.
-   *  This mirrors exactly what buildOutputDoc() will bake into the export. */
+  async function renderEditedTextRegion(entry, original, meta) {
+    const source = await getPageAnalysisCanvas(entry);
+    const scale = state.pageAnalysisScales[entry.id] || 4;
+    const lineItems = getTextLineCluster(entry, original);
+    const bounds = getInlineEditBounds(entry, original, lineItems);
+
+    const clusterLeft = Math.min(original.x, ...lineItems.map((it) => it.x));
+    const clusterRight = Math.max(original.x + original.w, ...lineItems.map((it) => it.x + it.w));
+    const clusterSpanW = Math.max(original.w, clusterRight - clusterLeft);
+
+    const text = String(meta.text || "");
+    await ensureBrowserFontFace(original, text);
+    const { fontWeight, fontStyle, fontFamily } = fontCssFor(original);
+    const baseSize = Math.max(4, Number(original.fontSize) || 12);
+
+    const measure = document.createElement("canvas").getContext("2d");
+    measure.font = `${fontStyle} ${fontWeight} ${baseSize * scale}px ${fontFamily}`;
+    const desiredTextWidthPt = measure.measureText(text || " ").width / scale;
+
+    const isSingleFragment = Math.abs(original.w - clusterSpanW) > 4;
+    const baseSpanW = isSingleFragment ? original.w : clusterSpanW;
+    const baseLeft = isSingleFragment ? original.x : clusterLeft;
+
+    const maxAllowedWidth = Math.max(baseSpanW, bounds.maxWidth);
+    const textSpanW = Math.min(Math.max(baseSpanW, desiredTextWidthPt + 2), maxAllowedWidth);
+
+    const regionX = Math.max(0, baseLeft - 1.0);
+    const regionY = Math.max(0, Math.min(...lineItems.map((it) => it.y)) - 1.5);
+    const regionBottom = Math.max(...lineItems.map((it) => it.y + it.h)) + 1.5;
+    const regionH = Math.max(2, regionBottom - regionY);
+    const regionW = Math.max(2, textSpanW + 2.0);
+
+    const out = document.createElement("canvas");
+    out.width = Math.max(1, Math.ceil(regionW * scale));
+    out.height = Math.max(1, Math.ceil(regionH * scale));
+    const ctx = out.getContext("2d");
+
+    ctx.drawImage(
+      source,
+      Math.floor(regionX * scale), Math.floor(regionY * scale),
+      Math.ceil(regionW * scale), Math.ceil(regionH * scale),
+      0, 0, out.width, out.height
+    );
+
+    const bg = meta.bgColor || "#ffffff";
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, out.width, out.height);
+
+    if (!text.trim()) {
+      return { dataUrl: out.toDataURL("image/png"), width: regionW, height: regionH, x: regionX, y: regionY };
+    }
+
+    let drawSize = baseSize;
+    if (desiredTextWidthPt > maxAllowedWidth) {
+      drawSize = Math.max(baseSize * 0.85, baseSize * (maxAllowedWidth / desiredTextWidthPt));
+    }
+
+    const pageHeight = (await state.scratchPdfjsDoc.getPage(entry.pageIndex + 1)).view[3] || 0;
+    const sourceBaselineFromTop = pageHeight - original.baselineY;
+    const baselineInRegion = (sourceBaselineFromTop - regionY) * scale;
+
+    ctx.font = `${fontStyle} ${fontWeight} ${drawSize * scale}px ${fontFamily}`;
+    ctx.fillStyle = meta.textColor || "#000000";
+    ctx.textBaseline = "alphabetic";
+    const drawX = (baseLeft - regionX) * scale;
+    ctx.fillText(text, drawX, baselineInRegion);
+
+    return { dataUrl: out.toDataURL("image/png"), width: regionW, height: regionH, x: regionX, y: regionY };
+  }
+
   async function renderTextPatch(entry, edit, overlay) {
-    // IMPORTANT: the committed live preview must use the exact same localized
-    // rendering pipeline as the exported PDF. A DOM text patch looks tempting,
-    // but it has different font metrics, alignment, anti-aliasing and overflow
-    // behaviour from the PDF export. That is what caused the visible
-    // "Managertor" and overlapping date regressions.
     const patch = document.createElement("button");
     patch.type = "button";
-    patch.className = "pdf-text-patch pdf-text-patch-image";
+    patch.className = "pdf-text-patch";
     patch.title = "Click to edit this text again";
     patch.setAttribute("aria-label", `Edited text: ${edit.text || "blank"}`);
     patch.style.padding = "0";
     patch.style.margin = "0";
-    patch.style.border = "0";
+    patch.style.border = "none";
+    patch.style.outline = "none";
     patch.style.background = "transparent";
     patch.style.overflow = "visible";
 
@@ -1398,11 +1710,8 @@ const EditTool = (() => {
       patch.style.height = Math.max(1, rendered.height * state.scale) + "px";
       patch.style.backgroundImage = `url(${rendered.dataUrl})`;
       patch.style.backgroundRepeat = "no-repeat";
-      patch.style.backgroundSize = "100% 100%";
+      patch.style.backgroundSize = "contain";
     } catch (err) {
-      // Safe fallback: if analysis cannot render yet, keep the patch invisible
-      // rather than drawing a second, mismatched text representation over the
-      // native PDF. The next render/export can retry.
       console.warn("Could not render committed text preview", err);
       patch.style.left = (original.x * state.scale) + "px";
       patch.style.top = (original.y * state.scale) + "px";
@@ -1410,9 +1719,10 @@ const EditTool = (() => {
       patch.style.height = Math.max(1, original.h * state.scale) + "px";
     }
 
+    patch.addEventListener("pointerdown", (e) => e.stopPropagation());
     patch.addEventListener("click", (e) => {
       e.stopPropagation();
-      beginExistingTextEdit(entry, edit, patch, overlay);
+      beginExistingTextEdit(entry, original, patch, overlay);
     });
     return patch;
   }
@@ -1431,7 +1741,7 @@ const EditTool = (() => {
     }
   }
 
-  let renderToken = 0; // guards against overlapping renderAll() calls (e.g. rapid undo/redo or tool switching)
+  let renderToken = 0;
 
   async function renderAll() {
     if (!state.scratchDoc) return;
@@ -1440,10 +1750,14 @@ const EditTool = (() => {
     state.pageAnalysisCanvases = {};
     state.pageAnalysisScales = {};
     pageScroll.innerHTML = "";
+    const countBadge = $("#editor-page-count");
+    if (countBadge) countBadge.textContent = state.plan.length;
+
     for (const entry of state.plan) {
-      if (myToken !== renderToken) return; // a newer render has already superseded this one
+      if (myToken !== renderToken) return;
       const wrap = document.createElement("div");
       wrap.className = "page-wrap";
+      wrap.dataset.entryId = entry.id;
       const canvas = document.createElement("canvas");
       wrap.appendChild(canvas);
       const overlay = document.createElement("div");
@@ -1451,11 +1765,11 @@ const EditTool = (() => {
       wrap.appendChild(overlay);
       pageScroll.appendChild(wrap);
 
-      await renderPageCanvas(entry, canvas);
+      const cssViewport = await renderPageCanvas(entry, canvas);
       visiblePageCanvases.set(entry.id, canvas);
       if (myToken !== renderToken) return;
-      overlay.style.width = canvas.width + "px";
-      overlay.style.height = canvas.height + "px";
+      overlay.style.width = Math.floor(cssViewport.width) + "px";
+      overlay.style.height = Math.floor(cssViewport.height) + "px";
 
       if (state.toolMode === "select") {
         await renderExistingTextHits(entry, overlay);
@@ -1494,24 +1808,30 @@ const EditTool = (() => {
       const bar = document.createElement("div");
       bar.className = "thumb-toolbar";
       bar.innerHTML = `
-        <span class="thumb-index">${idx + 1}</span>
+        <span class="thumb-index">Page ${idx + 1}</span>
         <span>
-          <button data-act="rotL" title="Rotate left">⟲</button>
-          <button data-act="rotR" title="Rotate right">⟳</button>
-          <button data-act="del" title="Delete page">🗑</button>
+          <button type="button" data-act="rotL" title="Rotate counter-clockwise">⟲</button>
+          <button type="button" data-act="rotR" title="Rotate clockwise">⟳</button>
+          <button type="button" data-act="del" title="Delete page">🗑</button>
         </span>`;
       item.appendChild(bar);
       thumbList.appendChild(item);
       renderThumbCanvas(entry, canvas, 160);
 
-      bar.querySelector('[data-act="del"]').addEventListener("click", () => {
+      canvas.addEventListener("click", () => {
+        const targetWrap = pageScroll.querySelector(`[data-entry-id="${entry.id}"]`);
+        if (targetWrap) targetWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      bar.querySelector('[data-act="del"]').addEventListener("click", (e) => {
+        e.stopPropagation();
         if (state.plan.length <= 1) { showToast("A PDF needs at least one page."); return; }
         pushHistory();
         state.plan = state.plan.filter((e) => e.id !== entry.id);
         renderAll();
       });
-      bar.querySelector('[data-act="rotL"]').addEventListener("click", () => rotatePlanEntry(entry, "left"));
-      bar.querySelector('[data-act="rotR"]').addEventListener("click", () => rotatePlanEntry(entry, "right"));
+      bar.querySelector('[data-act="rotL"]').addEventListener("click", (e) => { e.stopPropagation(); rotatePlanEntry(entry, "left"); });
+      bar.querySelector('[data-act="rotR"]').addEventListener("click", (e) => { e.stopPropagation(); rotatePlanEntry(entry, "right"); });
 
       item.addEventListener("dragstart", () => item.classList.add("dragging"));
       item.addEventListener("dragend", () => item.classList.remove("dragging"));
@@ -1538,11 +1858,6 @@ const EditTool = (() => {
     const newIdx = await bakePage(page, dir === "right" ? 90 : 270);
     entry.pageIndex = newIdx;
     (state.annotations[entry.id] || []).forEach((a) => rotateAnnotBox(a, oldW, oldH, dir));
-    // Rotating bakes the page into a brand-new page object, so any cached
-    // "existing text" hit positions (keyed by this entry but computed for
-    // the old page) are now stale and must be rediscovered from scratch —
-    // otherwise clicking text after a rotate would open the editor in the
-    // wrong spot all over again, the same bug this file already had.
     const hadPendingEdits = Object.keys(state.existingTextEdits[entry.id] || {}).length > 0;
     state.existingTextItems[entry.id] = [];
     state.existingTextEdits[entry.id] = {};
@@ -1554,12 +1869,6 @@ const EditTool = (() => {
     renderAll();
   }
 
-  /** Click-and-drag to draw a solid white rectangle over anything already
-   *  on the page — the reliable way to remove an existing image (or any
-   *  other original content) regardless of how it was embedded, since it
-   *  doesn't depend on detecting the image at all. Reuses the same
-   *  annotation model as text/image annotations, so drag/resize/delete on
-   *  the finished box all work for free. */
   function startWhiteoutDrag(e, entry, overlay) {
     const rect = overlay.getBoundingClientRect();
     const startX = e.clientX - rect.left;
@@ -1587,7 +1896,7 @@ const EditTool = (() => {
       preview.remove();
       window.removeEventListener("pointermove", update);
       window.removeEventListener("pointerup", finish);
-      if (w < 5 || h < 5) return; // ignore accidental clicks
+      if (w < 5 || h < 5) return;
       pushHistory();
       const annot = {
         id: uid(), type: "whiteout",
@@ -1595,46 +1904,67 @@ const EditTool = (() => {
         w: w / state.scale, h: h / state.scale, bgColor: "#ffffff",
       };
       state.annotations[entry.id].push(annot);
+      state.selectedAnnotId = annot.id;
       sampleBackgroundColor(entry, annot.x, annot.y, annot.w, annot.h, 3).then((bgColor) => {
         annot.bgColor = bgColor;
         renderAll();
       });
-      renderAll();
+      setToolMode("select");
     }
     window.addEventListener("pointermove", update);
     window.addEventListener("pointerup", finish, { once: true });
   }
 
   function onOverlayClick(e, entry, overlay) {
-    if (e.target !== overlay) return; // clicked an existing annotation, not empty space
+    if (e.target !== overlay) return;
     const rect = overlay.getBoundingClientRect();
     const px = (e.clientX - rect.left) / state.scale;
     const py = (e.clientY - rect.top) / state.scale;
 
+    if (state.toolMode === "select") {
+      if (state.activeTextEdit) clearActiveTextEditor(true);
+      state.selectedAnnotId = null;
+      state.selectedExisting = null;
+      $$(".annot.selected, .pdf-image-hit.selected, .pdf-image-patch.selected").forEach((n) => n.classList.remove("selected"));
+      contextPanel.hidden = true;
+      return;
+    }
+
     if (state.toolMode === "text") {
       pushHistory();
-      const annot = { id: uid(), type: "text", x: px, y: py, w: 180, h: 24, text: "", fontSize: 16, color: "#20242a", fontKey: "helv" };
+      const annot = { id: uid(), type: "text", x: px, y: py, w: 180, h: 24, text: "", fontSize: 16, color: "#1c2026", fontKey: "inter" };
       state.annotations[entry.id].push(annot);
+      state.selectedAnnotId = annot.id;
+      state.toolMode = "select";
+      $$(".rail-btn[data-tool-mode]").forEach((b) => b.classList.toggle("active", b.dataset.toolMode === "select"));
       renderAll().then(() => {
         const el = pageScroll.querySelector(`[data-id="${annot.id}"]`);
-        if (el) { el.focus(); }
+        const body = el?.querySelector(".annot-text-body");
+        if (el && body) {
+          selectAnnot(entry, annot, el);
+          requestAnimationFrame(() => body.focus());
+        }
       });
-      setToolMode("select");
     } else if (state.toolMode === "image") {
       state.pendingPlacePoint = { entryId: entry.id, x: px, y: py };
       $("#editor-image-input").click();
     } else if (state.toolMode === "signature") {
       state.pendingPlacePoint = { entryId: entry.id, x: px, y: py };
-      SignaturePad.open().then((res) => { if (res) placeImageAnnot(res, state.pendingPlacePoint); setToolMode("select"); });
+      SignaturePad.open().then((res) => {
+        if (res && state.pendingPlacePoint) placeImageAnnot(res, state.pendingPlacePoint);
+        state.pendingPlacePoint = null;
+        setToolMode("select");
+      });
     }
   }
 
   function placeImageAnnot(res, point) {
     pushHistory();
-    const targetW = 160;
-    const targetH = targetW * (res.height / res.width);
-    const annot = { id: uid(), type: "image", x: point.x - targetW / 2, y: point.y - targetH / 2, w: targetW, h: targetH, dataUrl: res.dataUrl };
+    const targetW = Math.min(200, Math.max(90, res.width * 0.35));
+    const targetH = targetW * (res.height / Math.max(1, res.width));
+    const annot = { id: uid(), type: "image", x: Math.max(0, point.x - targetW / 2), y: Math.max(0, point.y - targetH / 2), w: targetW, h: targetH, dataUrl: res.dataUrl };
     state.annotations[point.entryId].push(annot);
+    state.selectedAnnotId = annot.id;
     renderAll();
   }
 
@@ -1670,49 +2000,67 @@ const EditTool = (() => {
     state.toolMode = mode;
     $$(".rail-btn[data-tool-mode]").forEach((b) => b.classList.toggle("active", b.dataset.toolMode === mode));
     $$(".page-overlay").forEach((o) => (o.className = "page-overlay mode-" + mode));
-    // Hit targets for existing text/images (and the whiteout drag handler)
-    // are only attached inside renderAll(), so switching tools has to
-    // trigger a fresh render or those click targets silently go stale.
+    if (mode === "text") showToast("Click anywhere on a page to place a text box.", 2200);
+    else if (mode === "image") showToast("Click on a page where you want to place the image.", 2200);
+    else if (mode === "signature") showToast("Click on a page where you want to sign.", 2200);
+    else if (mode === "whiteout") showToast("Click and drag a box to cover existing content.", 2200);
     renderAll();
   }
 
   $$(".rail-btn[data-tool-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (btn.dataset.toolMode === "signature") {
-        // Signature needs a placement click first, same as image — just arm the mode.
-        setToolMode("signature");
-      } else {
-        setToolMode(btn.dataset.toolMode);
-      }
+      setToolMode(btn.dataset.toolMode);
     });
   });
 
   $("#btn-toggle-pages").addEventListener("click", () => $("#page-panel").classList.toggle("open"));
   $("#zoom-in").addEventListener("click", () => { state.scale = Math.min(3, state.scale * 1.15); renderAll(); });
   $("#zoom-out").addEventListener("click", () => { state.scale = Math.max(0.6, state.scale / 1.15); renderAll(); });
+  $("#zoom-level").addEventListener("click", () => { state.scale = 1.3; renderAll(); });
 
   $("#btn-undo").addEventListener("click", undo);
   $("#btn-redo").addEventListener("click", redo);
+
   document.addEventListener("keydown", (e) => {
-    if (shell.hidden) return; // editor isn't open
-    if ((e.key === "Delete" || e.key === "Backspace") && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+    if (shell.hidden || $("#sig-modal")?.open) return;
+    const activeEl = document.activeElement;
+    const isEditingText = ["INPUT", "TEXTAREA", "SELECT"].includes(activeEl?.tagName) || activeEl?.isContentEditable;
+
+    if (e.key === "Escape" && !isEditingText) {
+      state.selectedAnnotId = null;
+      state.selectedExisting = null;
+      contextPanel.hidden = true;
+      if (state.toolMode !== "select") setToolMode("select");
+      else $$(".annot.selected, .pdf-image-hit.selected, .pdf-image-patch.selected").forEach((n) => n.classList.remove("selected"));
+      return;
+    }
+
+    if ((e.key === "Delete" || e.key === "Backspace") && !isEditingText) {
+      if (state.selectedAnnotId) {
+        e.preventDefault();
+        pushHistory();
+        for (const entry of state.plan) {
+          state.annotations[entry.id] = (state.annotations[entry.id] || []).filter((a) => a.id !== state.selectedAnnotId);
+        }
+        state.selectedAnnotId = null;
+        contextPanel.hidden = true;
+        renderAll();
+        return;
+      }
       const sel = state.selectedExisting;
       if (sel?.type === "image") {
         e.preventDefault();
-        const hit = document.querySelector(`.pdf-image-hit.selected`);
-        if (hit) hit.click();
+        const removeBtn = $("#ctx-remove-existing-image");
+        if (removeBtn) removeBtn.click();
         return;
       }
     }
+
     if (!(e.ctrlKey || e.metaKey)) return;
     const key = e.key.toLowerCase();
     if (key !== "z" && key !== "y") return;
     e.preventDefault();
-    // A still-open "edit existing text" box only commits on blur/Enter, so
-    // an in-progress edit needs to be saved before jumping to an older
-    // snapshot — otherwise Ctrl+Z would silently throw the typing away
-    // without it ever having been undo-able on its own.
-    if (document.activeElement?.classList?.contains("existing-text-editor")) clearActiveTextEditor(true);
+    if (activeEl?.classList?.contains("existing-text-editor")) clearActiveTextEditor(true);
     if (key === "y" || (key === "z" && e.shiftKey)) redo(); else undo();
   });
 
@@ -1728,7 +2076,6 @@ const EditTool = (() => {
     } catch (_) {}
   });
 
-  /* ---------------- Word-wrapped text drawing for export ---------------- */
   function wrapText(text, font, size, maxWidth) {
     const lines = [];
     for (const paragraph of text.split("\n")) {
@@ -1747,10 +2094,6 @@ const EditTool = (() => {
     return lines;
   }
 
-  /** Rasterizes handwriting-style text using the webfont already loaded on
-   *  the page (same trick as the "type a signature" mode). This avoids
-   *  fetching an external font file — and its uncertain availability —
-   *  at export time; pdf-lib only ever sees a plain PNG. */
   function rasterizeHandText(text, fontSize, color) {
     const off = document.createElement("canvas");
     const pxSize = Math.max(40, fontSize * 4);
@@ -1761,7 +2104,6 @@ const EditTool = (() => {
     ctx.textBaseline = "alphabetic";
     const metrics = ctx.measureText(text);
     off.width = Math.min(3000, Math.max(200, metrics.width + 40));
-    // re-set font after resizing canvas (resizing clears context state)
     ctx.font = pxSize + "px 'Caveat', cursive";
     ctx.fillStyle = color;
     ctx.textBaseline = "alphabetic";
@@ -1769,201 +2111,49 @@ const EditTool = (() => {
     return { dataUrl: off.toDataURL("image/png"), pxSize, width: off.width, height: off.height };
   }
 
-  function getTextLineCluster(entry, target) {
-    const items = state.existingTextItems[entry.id] || [];
-    const cy = target.y + target.h / 2;
-    const yTol = Math.max(2, target.fontSize * 0.45);
-    const candidates = items
-      .filter((it) => Math.abs((it.y + it.h / 2) - cy) <= yTol)
-      .filter((it) => Math.abs((it.fontSize || target.fontSize) - target.fontSize) <= Math.max(0.35, target.fontSize * 0.08))
-      .filter((it) => {
-        const a = String(it.fontKey || it.fontName || "").toLowerCase();
-        const b = String(target.fontKey || target.fontName || "").toLowerCase();
-        return !a || !b || a === b;
-      })
-      .sort((a, b) => a.x - b.x);
-
-    if (!candidates.length) return [target];
-
-    const idx = Math.max(0, candidates.findIndex((it) => it.id === target.id));
-    // PDF.js can split one visible word/label into adjacent text items.
-    // Only merge fragments that are genuinely touching; a full font-size gap
-    // can incorrectly swallow the next independent field (e.g. an employer
-    // name on the same line).
-    const gapLimit = Math.max(2.5, target.fontSize * 0.28);
-    let left = idx, right = idx;
-    while (left > 0) {
-      const a = candidates[left - 1], b = candidates[left];
-      if (b.x - (a.x + a.w) > gapLimit) break;
-      left--;
+  /* ---------------- Dynamic On-Demand Font Loader ---------------- */
+  async function getFont(outDoc, key) {
+    const def = FONT_REGISTRY[key] || FONT_REGISTRY.inter;
+    if (def.standard) {
+      return await outDoc.embedFont(def.standard);
     }
-    while (right < candidates.length - 1) {
-      const a = candidates[right], b = candidates[right + 1];
-      if (b.x - (a.x + a.w) > gapLimit) break;
-      right++;
-    }
-    return candidates.slice(left, right + 1);
-  }
-
-  async function renderEditedTextRegion(entry, original, meta) {
-    const source = await getPageAnalysisCanvas(entry);
-    const scale = state.pageAnalysisScales[entry.id] || 4;
-    const lineItems = getTextLineCluster(entry, original);
-    const regionX = Math.max(0, Math.min(...lineItems.map((it) => it.x)) - 1.5);
-    const regionY = Math.max(0, Math.min(...lineItems.map((it) => it.y)) - 1.5);
-    const originalRight = Math.max(...lineItems.map((it) => it.x + it.w));
-    const bounds = getInlineEditBounds(entry, original);
-    const availableRight = Math.max(originalRight, bounds.right || (original.x + bounds.maxWidth));
-    const regionBottom = Math.max(...lineItems.map((it) => it.y + it.h)) + 1.5;
-    const regionH = Math.max(2, regionBottom - regionY);
-
-    // Measure first, then size the localized raster region to the replacement
-    // that is actually needed. The previous implementation always used the
-    // original text width, so a longer valid replacement was clipped even when
-    // there was plenty of blank space before the next PDF object.
-    const text = String(meta.text || "");
-    const { fontWeight, fontStyle, fontFamily } = fontCssFor(original);
-    const baseSize = Math.max(4, Number(original.fontSize) || 12);
-    const preMeasure = document.createElement("canvas").getContext("2d");
-    preMeasure.font = `${fontStyle} ${fontWeight} ${baseSize * scale}px ${fontFamily}`;
-    const desiredTextWidth = preMeasure.measureText(text || " " ).width / scale;
-    const desiredRight = original.x + Math.max(originalRight - original.x, desiredTextWidth + 3);
-    const regionRight = Math.min(Math.max(originalRight, desiredRight), availableRight) + 1.5;
-    const regionW = Math.max(2, regionRight - regionX);
-
-    const out = document.createElement("canvas");
-    out.width = Math.max(1, Math.ceil(regionW * scale));
-    out.height = Math.max(1, Math.ceil(regionH * scale));
-    const ctx = out.getContext("2d");
-
-    // Start with the untouched source pixels. This is what keeps neighboring
-    // words, spacing, anti-aliasing and local background visually identical.
-    ctx.drawImage(
-      source,
-      Math.floor(regionX * scale), Math.floor(regionY * scale),
-      Math.ceil(regionW * scale), Math.ceil(regionH * scale),
-      0, 0, out.width, out.height
-    );
-
-    const bg = meta.bgColor || "#ffffff";
-    // Mask the complete logical PDF text run, not only the clicked fragment.
-    // PDF.js frequently splits a visual label into several operators. Leaving
-    // the unedited tail in the source image is what produced artifacts such as
-    // "Project Managertor". The cluster has already been constrained by line,
-    // font size/style and physical gap, so the mask remains local.
-    const maskX = (regionX - regionX) * scale;
-    const maskY = (regionY - regionY) * scale;
-    const maskW = regionW * scale;
-    const maskH = regionH * scale;
-    ctx.fillStyle = bg;
-    ctx.fillRect(maskX, maskY, maskW, maskH);
-
-    if (!String(meta.text || "").trim()) {
-      return { dataUrl: out.toDataURL("image/png"), width: regionW, height: regionH, x: regionX, y: regionY };
-    }
-
-    await ensureBrowserFontFace(original, meta.text);
-    const measure = document.createElement("canvas").getContext("2d");
-    measure.font = `${fontStyle} ${fontWeight} ${baseSize * scale}px ${fontFamily}`;
-    let measured = measure.measureText(text || " " ).width;
-    // Use the actual free space before the next same-line text object. Never
-    // allow a replacement to paint over neighbouring source text.
-    const availableWidth = Math.max(original.w, bounds.maxWidth);
-    const maxWidth = Math.max(1, availableWidth * scale);
-    let size = baseSize;
-    let drawScaleX = 1;
-    if (measured > maxWidth) {
-      // Preserve the original cap height/weight first; only compress the
-      // replacement horizontally when necessary. If compression would be
-      // excessive, reduce point size as a second-stage safety valve.
-      drawScaleX = Math.max(0.82, maxWidth / measured);
-      if (drawScaleX <= 0.821) {
-        size = Math.max(baseSize * 0.82, baseSize * (maxWidth / measured));
-        measure.font = `${fontStyle} ${fontWeight} ${size * scale}px ${fontFamily}`;
-        measured = measure.measureText(text || " ").width;
-        drawScaleX = Math.min(1, maxWidth / Math.max(1, measured));
+    if (def.url) {
+      let bytes = fontBytesCache.get(def.url);
+      if (!bytes) {
+        showToast(`Loading font: ${def.label.split("(")[0]}…`, 1500);
+        const res = await fetch(def.url);
+        if (!res.ok) throw new Error(`Could not fetch font: ${def.url}`);
+        bytes = new Uint8Array(await res.arrayBuffer());
+        fontBytesCache.set(def.url, bytes);
       }
+      return await outDoc.embedFont(bytes, { subset: true });
     }
-
-    // Preserve the source PDF baseline rather than guessing from ascent.
-    const baselineTop = (original.baselineY - (regionY + 0)) * -1;
-    const pageHeight = (await state.scratchPdfjsDoc.getPage(entry.pageIndex + 1)).view[3] || 0;
-    const sourceBaselineFromTop = pageHeight - original.baselineY;
-    const baselineInRegion = (sourceBaselineFromTop - regionY) * scale;
-
-    ctx.font = `${fontStyle} ${fontWeight} ${size * scale}px ${fontFamily}`;
-    ctx.fillStyle = meta.textColor || "#000000";
-    ctx.textBaseline = "alphabetic";
-    const drawX = (original.x - regionX) * scale;
-    if (drawScaleX !== 1) {
-      ctx.save();
-      ctx.translate(drawX, baselineInRegion);
-      ctx.scale(drawScaleX, 1);
-      ctx.fillText(text, 0, 0);
-      ctx.restore();
-    } else {
-      ctx.fillText(text, drawX, baselineInRegion);
-    }
-
-    return { dataUrl: out.toDataURL("image/png"), width: regionW, height: regionH, x: regionX, y: regionY };
+    return await outDoc.embedFont(StandardFonts.Helvetica);
   }
 
   async function buildOutputDoc() {
     const outDoc = await PDFDocument.create();
     outDoc.registerFontkit(fontkit);
-    const fontCache = {};
-    async function getBundledFontBytes(key) {
-      if (bundledFontBytes[key]) return bundledFontBytes[key];
-      const files = {
-        carlito: "assets/fonts/Carlito-Regular.ttf",
-        carlitoBold: "assets/fonts/Carlito-Bold.ttf",
-        carlitoItalic: "assets/fonts/Carlito-Italic.ttf",
-        carlitoBoldItalic: "assets/fonts/Carlito-BoldItalic.ttf",
-      };
-      const url = files[key];
-      if (!url) return null;
-      const response = await fetch(url);
-      if (!response.ok) throw new Error(`Could not load ${url}`);
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      bundledFontBytes[key] = bytes;
-      return bytes;
-    }
-    async function getFont(key) {
-      if (fontCache[key]) return fontCache[key];
-      if (key === "helvBold") {
-        fontCache[key] = await outDoc.embedFont(StandardFonts.HelveticaBold);
-      } else if (key === "helvOblique") {
-        fontCache[key] = await outDoc.embedFont(StandardFonts.HelveticaOblique);
-      } else if (key === "helvBoldOblique") {
-        fontCache[key] = await outDoc.embedFont(StandardFonts.HelveticaBoldOblique);
-      } else if (key === "times") {
-        fontCache[key] = await outDoc.embedFont(StandardFonts.TimesRoman);
-      } else if (key === "courier") {
-        fontCache[key] = await outDoc.embedFont(StandardFonts.Courier);
-      } else if (/^carlito/.test(key)) {
-        const bytes = await getBundledFontBytes(key);
-        fontCache[key] = await outDoc.embedFont(bytes, { subset: true });
-      } else {
-        fontCache[key] = await outDoc.embedFont(StandardFonts.Helvetica);
-      }
-      return fontCache[key];
-    }
-    async function getOriginalFont(item) {
-      // IMPORTANT: never embed pdf.js's raw `fontData` here. For subsetted/CID
-      // fonts that byte stream can contain the source PDF's private glyph/CID
-      // mapping. pdf-lib can embed the bytes, but new text drawn with them may
-      // map characters to the wrong glyphs or render missing characters.
-      // Instead, use a clean, full Unicode font with the same family/style.
-      // Calibri-like resume text resolves to bundled Carlito above.
-      return getFont(item.fontKey || "carlito");
-    }
+
     const imgCache = {};
     async function getImage(dataUrl) {
       if (imgCache[dataUrl]) return imgCache[dataUrl];
-      const isPng = dataUrl.startsWith("data:image/png");
-      const base64 = dataUrl.split(",")[1];
-      const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-      imgCache[dataUrl] = isPng ? await outDoc.embedPng(bytes) : await outDoc.embedJpg(bytes);
+      if (dataUrl.startsWith("data:image/png") || dataUrl.startsWith("data:image/jpeg") || dataUrl.startsWith("data:image/jpg")) {
+        const isPng = dataUrl.startsWith("data:image/png");
+        const base64 = dataUrl.split(",")[1];
+        const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+        imgCache[dataUrl] = isPng ? await outDoc.embedPng(bytes) : await outDoc.embedJpg(bytes);
+        return imgCache[dataUrl];
+      }
+      const img = await loadImageEl(dataUrl);
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth || img.width;
+      c.height = img.naturalHeight || img.height;
+      c.getContext("2d").drawImage(img, 0, 0);
+      const pngUrl = c.toDataURL("image/png");
+      const base64 = pngUrl.split(",")[1];
+      const bytes = Uint8Array.from(atob(base64), (ch) => ch.charCodeAt(0));
+      imgCache[dataUrl] = await outDoc.embedPng(bytes);
       return imgCache[dataUrl];
     }
 
@@ -1973,16 +2163,8 @@ const EditTool = (() => {
       outDoc.addPage(copied);
       const { height: ph } = srcPage.getSize();
 
-      // Replace only a localized text run, but rasterize the surrounding run
-      // from the untouched source page into the same image. This prevents a
-      // longer replacement (e.g. "Project Manager" replacing "Project") from
-      // colliding with the neighboring original word. The source pixels keep
-      // every untouched glyph visually identical; only the requested item is
-      // masked and redrawn. The original page outside this tiny region remains
-      // native/vector.
       const edits = state.existingTextEdits[entry.id] || {};
       const discoveredText = state.existingTextItems[entry.id] || [];
-      const renderedEditRegions = [];
       for (const itemId of Object.keys(edits)) {
         const meta = edits[itemId];
         const original = discoveredText.find((x) => x.id === itemId) || discoveredText.find((x) =>
@@ -1998,12 +2180,8 @@ const EditTool = (() => {
           width: replacement.width,
           height: replacement.height,
         });
-        renderedEditRegions.push({ x: replacement.x, y: replacement.y, w: replacement.width, h: replacement.height });
       }
 
-      // Existing images/icons can be removed, their frame can be deleted,
-      // or they can be replaced in-place. All destructive variants paint the
-      // sampled background color instead of an unconditional white box.
       const imageEdits = state.existingImageEdits[entry.id] || {};
       const imageItems = state.existingImageItems[entry.id] || [];
       for (const key of Object.keys(imageEdits)) {
@@ -2037,13 +2215,25 @@ const EditTool = (() => {
             const drawW = drawH * (raster.width / raster.height);
             copied.drawImage(embedded, { x: annot.x, y: ph - annot.y - drawH, width: drawW, height: drawH });
           } else {
-            const font = await getFont(annot.fontKey);
+            let font;
+            try {
+              font = await getFont(outDoc, annot.fontKey);
+            } catch (err) {
+              console.warn("Font download failed, using standard fallback", err);
+              font = await outDoc.embedFont(StandardFonts.Helvetica);
+            }
             const { r, g, b } = hexToRgb01(annot.color);
-            const lines = wrapText(annot.text, font, annot.fontSize, annot.w);
+            let lines;
+            try {
+              lines = wrapText(annot.text, font, annot.fontSize, annot.w);
+            } catch (_) {
+              font = await outDoc.embedFont(StandardFonts.Helvetica);
+              lines = wrapText(annot.text, font, annot.fontSize, annot.w);
+            }
             const lineHeight = annot.fontSize * 1.25;
-            let cursorY = ph - annot.y - annot.fontSize;
+            let cursorY = ph - annot.y - (annot.fontSize * 0.95) - 3;
             for (const line of lines) {
-              copied.drawText(line, { x: annot.x, y: cursorY, size: annot.fontSize, font, color: rgb(r, g, b) });
+              copied.drawText(line, { x: annot.x + 4, y: cursorY, size: annot.fontSize, font, color: rgb(r, g, b) });
               cursorY -= lineHeight;
             }
           }
@@ -2054,7 +2244,11 @@ const EditTool = (() => {
   }
 
   $("#btn-download-edit").addEventListener("click", async () => {
-    clearActiveTextEditor(true); // belt-and-braces: commit any open edit even if blur didn't fire first (seen on some touch browsers)
+    const btn = $("#btn-download-edit");
+    clearActiveTextEditor(true);
+    btn.disabled = true;
+    const origText = btn.textContent;
+    btn.textContent = "Building PDF…";
     try {
       const outDoc = await buildOutputDoc();
       const bytes = await outDoc.save();
@@ -2063,6 +2257,9 @@ const EditTool = (() => {
     } catch (err) {
       console.error(err);
       showToast("Couldn't build the PDF — please try again.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origText;
     }
   });
 
@@ -2076,19 +2273,28 @@ const EditTool = (() => {
  *  MERGE TOOL
  * ==================================================================== */
 const MergeTool = (() => {
-  let files = []; // {id, file}
+  let files = [];
   const list = $("#merge-file-list");
   const dropzone = $("#merge-dropzone");
   const downloadBtn = $("#btn-merge-download");
+  const clearBtn = $("#btn-merge-clear");
 
   function render() {
     list.innerHTML = "";
-    files.forEach((entry) => {
+    files.forEach((entry, idx) => {
       const li = document.createElement("li");
       li.draggable = true;
       li.dataset.id = entry.id;
-      li.innerHTML = `<span class="drag-handle">⠿</span><span class="file-name">${entry.file.name}</span><span class="file-meta">${formatBytes(entry.file.size)}</span><button class="remove-btn" aria-label="Remove">✕</button>`;
-      li.querySelector(".remove-btn").addEventListener("click", () => { files = files.filter((f) => f.id !== entry.id); render(); });
+      li.innerHTML = `
+        <span class="drag-handle" title="Drag to reorder">⠿</span>
+        <span class="file-index">${idx + 1}</span>
+        <span class="file-name">${escapeHtml(entry.file.name)}</span>
+        <span class="file-meta">${formatBytes(entry.file.size)}</span>
+        <button class="remove-btn" type="button" aria-label="Remove file" title="Remove">✕</button>`;
+      li.querySelector(".remove-btn").addEventListener("click", () => {
+        files = files.filter((f) => f.id !== entry.id);
+        render();
+      });
       li.addEventListener("dragstart", () => li.classList.add("dragging"));
       li.addEventListener("dragend", () => li.classList.remove("dragging"));
       li.addEventListener("dragover", (e) => e.preventDefault());
@@ -2105,6 +2311,7 @@ const MergeTool = (() => {
       list.appendChild(li);
     });
     downloadBtn.disabled = files.length < 2;
+    if (clearBtn) clearBtn.hidden = files.length === 0;
   }
 
   function addFiles(newFiles) {
@@ -2112,7 +2319,17 @@ const MergeTool = (() => {
     render();
   }
 
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      files = [];
+      render();
+    });
+  }
+
   downloadBtn.addEventListener("click", async () => {
+    downloadBtn.disabled = true;
+    const origText = downloadBtn.textContent;
+    downloadBtn.textContent = "Merging…";
     try {
       const outDoc = await PDFDocument.create();
       for (const entry of files) {
@@ -2127,6 +2344,9 @@ const MergeTool = (() => {
     } catch (err) {
       console.error(err);
       showToast("Couldn't merge those files — is one of them password protected?");
+    } finally {
+      downloadBtn.disabled = files.length < 2;
+      downloadBtn.textContent = origText;
     }
   });
 
@@ -2143,17 +2363,28 @@ const SplitTool = (() => {
   const dropzone = $("#split-dropzone");
   const workspace = $("#split-workspace");
   const grid = $("#split-thumb-grid");
+  const resetBtn = $("#btn-split-reset");
+  const countBadge = $("#split-selection-count");
+
+  function updateSelectionBadge() {
+    if (!countBadge || !srcDoc) return;
+    countBadge.textContent = `${selected.size} of ${srcDoc.getPageCount()} selected`;
+  }
 
   async function load(file) {
     try {
       const buf = await readFileAsArrayBuffer(file);
       const bytes = new Uint8Array(buf);
       srcDoc = await withErrorToast(PDFDocument.load(bytes, { ignoreEncryption: true }), "split:load");
+      const prevDoc = pdfjsDoc;
       pdfjsDoc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+      await safeDestroyPdfjsDoc(prevDoc);
       fileName = file.name;
       selected = new Set(srcDoc.getPageIndices());
       dropzone.hidden = true;
       workspace.hidden = false;
+      if (resetBtn) resetBtn.hidden = false;
+      updateSelectionBadge();
       await renderGrid();
     } catch (_) {}
   }
@@ -2161,6 +2392,7 @@ const SplitTool = (() => {
   async function renderGrid() {
     grid.innerHTML = "";
     const n = srcDoc.getPageCount();
+    updateSelectionBadge();
     for (let i = 0; i < n; i++) {
       const card = document.createElement("div");
       card.className = "thumb-card" + (selected.has(i) ? " selected" : "");
@@ -2169,19 +2401,33 @@ const SplitTool = (() => {
       card.addEventListener("click", () => {
         if (selected.has(i)) selected.delete(i); else selected.add(i);
         card.classList.toggle("selected");
+        updateSelectionBadge();
       });
       const page = await pdfjsDoc.getPage(i + 1);
       const base = page.getViewport({ scale: 1 });
-      const scale = 220 / base.width;
-      const viewport = page.getViewport({ scale });
+      const scale = 180 / base.width;
       const canvas = card.querySelector("canvas");
-      canvas.width = viewport.width; canvas.height = viewport.height;
-      await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      await renderPdfPageHiDPI(page, canvas, scale);
     }
   }
 
-  $("#split-select-all").addEventListener("click", () => { selected = new Set(srcDoc.getPageIndices()); renderGrid(); });
-  $("#split-select-none").addEventListener("click", () => { selected = new Set(); renderGrid(); });
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      $("#split-file-input").click();
+    });
+  }
+
+  $("#split-select-all").addEventListener("click", () => {
+    if (!srcDoc) return;
+    selected = new Set(srcDoc.getPageIndices());
+    $$(".thumb-card", grid).forEach((c) => c.classList.add("selected"));
+    updateSelectionBadge();
+  });
+  $("#split-select-none").addEventListener("click", () => {
+    selected = new Set();
+    $$(".thumb-card", grid).forEach((c) => c.classList.remove("selected"));
+    updateSelectionBadge();
+  });
 
   $("#btn-split-extract").addEventListener("click", async () => {
     if (!selected.size) { showToast("Select at least one page first."); return; }
@@ -2205,7 +2451,7 @@ const SplitTool = (() => {
       outDoc.addPage(p);
       const bytes = await outDoc.save();
       downloadBytes(bytes, fileName.replace(/\.pdf$/i, "") + `-page-${idxs[i] + 1}.pdf`);
-      await new Promise((r) => setTimeout(r, 350)); // avoid the browser blocking rapid downloads
+      await new Promise((r) => setTimeout(r, 350));
     }
     announceDownload("split");
   });
@@ -2224,17 +2470,21 @@ const FillTool = (() => {
   const emptyState = $("#fill-empty-state");
   const fieldsList = $("#fill-fields-list");
   const pageScrollEl = $("#fill-page-scroll");
+  const resetBtn = $("#btn-fill-reset");
 
   async function load(file) {
     try {
       const buf = await readFileAsArrayBuffer(file);
       const bytes = new Uint8Array(buf);
       srcDoc = await withErrorToast(PDFDocument.load(bytes, { ignoreEncryption: true }), "fill:load");
+      const prevDoc = pdfjsDoc;
       pdfjsDoc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+      await safeDestroyPdfjsDoc(prevDoc);
       fileName = file.name;
       form = srcDoc.getForm();
       const fields = form.getFields();
       dropzone.hidden = true;
+      if (resetBtn) resetBtn.hidden = false;
 
       if (!fields.length) {
         emptyState.hidden = false;
@@ -2248,37 +2498,55 @@ const FillTool = (() => {
     } catch (_) {}
   }
 
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      $("#fill-file-input").click();
+    });
+  }
+
   function renderFieldInputs(fields) {
     fieldsList.innerHTML = "";
     fields.forEach((field) => {
       const row = document.createElement("div");
-      const name = field.getName();
+      const rawName = field.getName();
+      const safeName = escapeHtml(rawName);
       const type = field.constructor.name;
+      const fieldId = "f_" + uid();
       if (type === "PDFCheckBox") {
         row.className = "field-row checkbox-field";
-        row.innerHTML = `<input type="checkbox" id="f_${uid()}" /> <label>${name}</label>`;
+        row.innerHTML = `<input type="checkbox" id="${fieldId}" /> <label for="${fieldId}">${safeName}</label>`;
         const input = row.querySelector("input");
-        input.checked = field.isChecked();
-        input.addEventListener("change", () => (input.checked ? field.check() : field.uncheck()));
+        try { input.checked = field.isChecked(); } catch (_) {}
+        input.addEventListener("change", () => {
+          try { input.checked ? field.check() : field.uncheck(); } catch (_) {}
+        });
       } else if (type === "PDFDropdown" || type === "PDFOptionList") {
         row.className = "field-row";
-        const options = field.getOptions();
-        row.innerHTML = `<label>${name}</label><select>${options.map((o) => `<option value="${o}">${o}</option>`).join("")}</select>`;
+        const options = field.getOptions() || [];
+        row.innerHTML = `<label for="${fieldId}">${safeName}</label><select id="${fieldId}">${options.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("")}</select>`;
         const select = row.querySelector("select");
-        const cur = field.getSelected();
-        if (cur && cur[0]) select.value = cur[0];
-        select.addEventListener("change", () => field.select(select.value));
+        try {
+          const cur = field.getSelected();
+          if (cur && cur[0]) select.value = cur[0];
+        } catch (_) {}
+        select.addEventListener("change", () => {
+          try { field.select(select.value); } catch (_) {}
+        });
       } else if (type === "PDFRadioGroup") {
         row.className = "field-row";
-        const options = field.getOptions();
-        row.innerHTML = `<label>${name}</label><select><option value="">—</option>${options.map((o) => `<option value="${o}">${o}</option>`).join("")}</select>`;
+        const options = field.getOptions() || [];
+        row.innerHTML = `<label for="${fieldId}">${safeName}</label><select id="${fieldId}"><option value="">—</option>${options.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("")}</select>`;
         const select = row.querySelector("select");
-        const cur = field.getSelected();
-        if (cur) select.value = cur;
-        select.addEventListener("change", () => field.select(select.value));
+        try {
+          const cur = field.getSelected();
+          if (cur) select.value = cur;
+        } catch (_) {}
+        select.addEventListener("change", () => {
+          try { if (select.value) field.select(select.value); } catch (_) {}
+        });
       } else {
         row.className = "field-row";
-        row.innerHTML = `<label>${name}</label><input type="text" />`;
+        row.innerHTML = `<label for="${fieldId}">${safeName}</label><input type="text" id="${fieldId}" />`;
         const input = row.querySelector("input");
         try { input.value = field.getText() || ""; } catch (_) {}
         input.addEventListener("input", () => { try { field.setText(input.value); } catch (_) {} });
@@ -2292,22 +2560,25 @@ const FillTool = (() => {
     const n = pdfjsDoc.numPages;
     for (let i = 1; i <= n; i++) {
       const page = await pdfjsDoc.getPage(i);
-      const viewport = page.getViewport({ scale: 1.1 });
       const canvas = document.createElement("canvas");
-      canvas.width = viewport.width; canvas.height = viewport.height;
       const wrap = document.createElement("div");
       wrap.className = "page-wrap";
       wrap.appendChild(canvas);
       pageScrollEl.appendChild(wrap);
-      await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+      await renderPdfPageHiDPI(page, canvas, 1.05);
     }
   }
 
   $("#btn-fill-download").addEventListener("click", async () => {
     try {
-      if ($("#fill-flatten").checked) form.flatten();
-      const bytes = await srcDoc.save();
-      downloadBytes(bytes, fileName.replace(/\.pdf$/i, "") + "-filled.pdf");
+      const unflattenedBytes = await srcDoc.save();
+      let finalBytes = unflattenedBytes;
+      if ($("#fill-flatten").checked) {
+        const tempDoc = await PDFDocument.load(unflattenedBytes, { ignoreEncryption: true });
+        tempDoc.getForm().flatten();
+        finalBytes = await tempDoc.save();
+      }
+      downloadBytes(finalBytes, fileName.replace(/\.pdf$/i, "") + "-filled.pdf");
       announceDownload("fill");
     } catch (err) { console.error(err); showToast("Couldn't save the filled form."); }
   });
@@ -2331,12 +2602,8 @@ const CompressTool = (() => {
   const workspace = $("#compress-workspace");
   const resultBox = $("#compress-result");
   const resultNote = $("#compress-note");
+  const resetBtn = $("#btn-compress-reset");
 
-  // Important product invariant:
-  // Native-text/vector PDFs are NEVER rasterized by this tool.
-  // Only pages that are genuinely image-only/scanned are eligible for
-  // lossy JPEG compression. This keeps the Edit tool's quality-preservation
-  // guarantees intact and prevents Compress from destroying selectable text.
   const QUALITY = {
     high: { dpi: 180, q: 0.88 },
     medium: { dpi: 130, q: 0.72 },
@@ -2365,21 +2632,34 @@ const CompressTool = (() => {
     try {
       const buf = await readFileAsArrayBuffer(file);
       sourceBytes = new Uint8Array(buf);
+      const prevDoc = pdfjsDoc;
       pdfjsDoc = await withErrorToast(pdfjsLib.getDocument({ data: sourceBytes.slice() }).promise, "compress:load");
+      await safeDestroyPdfjsDoc(prevDoc);
       fileName = file.name;
       originalSize = file.size;
       resultBytes = null;
       resultMode = "native";
       dropzone.hidden = true;
       workspace.hidden = false;
+      if (resetBtn) resetBtn.hidden = false;
       resultBox.hidden = true;
+      const fnEl = $("#compress-filename");
+      if (fnEl) fnEl.textContent = fileName;
+      const badgeEl = $("#compress-orig-badge");
+      if (badgeEl) badgeEl.textContent = formatBytes(originalSize);
       resultNote.textContent = "Inspecting the PDF…";
       const info = await inspectPdf();
       resultMode = info.scanOnly ? "scan" : "native";
       resultNote.textContent = info.scanOnly
-        ? "Scanned/image-only PDF detected. Compression can reduce image quality depending on the level you choose."
+        ? "Scanned/image-only PDF detected. Compression can reduce image size depending on the level you choose."
         : "Native text/vector content detected. We will preserve it and optimize the PDF structure instead of rasterizing the pages.";
     } catch (_) {}
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      $("#compress-file-input").click();
+    });
   }
 
   function selectedQuality() {
@@ -2388,8 +2668,6 @@ const CompressTool = (() => {
   }
 
   async function compressNativePdf() {
-    // pdf-lib rewrites the document structure without rendering pages to images.
-    // Keep native text, vector paths, annotations and embedded resources intact.
     const doc = await PDFDocument.load(sourceBytes.slice(), {
       ignoreEncryption: true,
       updateMetadata: false
@@ -2440,36 +2718,34 @@ const CompressTool = (() => {
     resultBox.hidden = true;
 
     try {
-      let candidate;
+      const candidate = resultMode === "scan"
+        ? await compressScannedPdf()
+        : await compressNativePdf();
 
-      if (resultMode === "scan") {
-        candidate = await compressScannedPdf();
-      } else {
-        candidate = await compressNativePdf();
-      }
-
-      // Never replace a file with a larger result just to claim compression.
-      // Returning the original bytes is the safest outcome when the source is
-      // already more compact than pdf-lib's normalized representation.
       if (candidate.byteLength < sourceBytes.byteLength) {
         resultBytes = candidate;
         resultNote.textContent = resultMode === "scan"
-          ? "Compressed as an image-only PDF. Text was not present in the source, so raster compression was used."
-          : "Optimized without rasterizing native text/vector content.";
+          ? "Compressed as an image-only PDF."
+          : "Optimized structure without rasterizing native text or vector graphics.";
       } else {
         resultBytes = sourceBytes.slice();
-        resultNote.textContent = "This PDF is already efficiently encoded. No safe size reduction was found, so the original bytes are preserved rather than reducing quality.";
+        resultNote.textContent = "This PDF is already efficiently encoded. Original bytes are preserved so quality is never degraded.";
       }
 
       $("#compress-before").textContent = formatBytes(originalSize);
       $("#compress-after").textContent = formatBytes(resultBytes.byteLength);
+      const savedPct = Math.max(0, Math.round((1 - resultBytes.byteLength / originalSize) * 100));
+      const savingsBadge = $("#compress-savings");
+      if (savingsBadge) {
+        savingsBadge.textContent = savedPct > 0 ? `Saved ${savedPct}%` : "Already optimal";
+      }
       resultBox.hidden = false;
     } catch (err) {
       console.error(err);
       showToast("Couldn't compress that PDF.");
     } finally {
       btn.disabled = false;
-      btn.textContent = "Compress";
+      btn.textContent = "Compress PDF";
     }
   });
 
@@ -2479,7 +2755,7 @@ const CompressTool = (() => {
     announceDownload("compress");
   });
 
-  wireDropzone(dropzone, $("#compress-file-input"), (files) => load(files[0]));
+  wireDropzone(dropzone, $("#split-file-input") ? $("#compress-file-input") : $("#compress-file-input"), (files) => load(files[0]));
   return {};
 })();
 

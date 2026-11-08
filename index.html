@@ -6,10 +6,10 @@
 <title>Edit my PDF — free, private, no signup</title>
 <meta name="description" content="Add images, signatures and text to PDFs, merge, split, rotate, fill forms and compress — free forever, no signup, everything runs in your browser." />
 
-<!-- Google Fonts: Source Serif 4 (wordmark/headings) + Inter (UI) + Caveat (signature "type" style) -->
+<!-- Google Fonts: Source Serif 4 + Inter + Caveat + Top Free Commercial Font Alternatives -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Arimo:ital,wght@0,400;0,700;1,400;1,700&family=Arvo:wght@400;700&family=Besley:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Cousine:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;700&family=Fira+Sans:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Jost:ital,wght@0,400;0,700;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;1,400&family=Roboto:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&family=Work+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>">
 <link rel="stylesheet" href="css/styles.css" />
@@ -29,7 +29,15 @@
     <a href="#/fill" data-tool="fill">Fill form</a>
     <a href="#/compress" data-tool="compress">Compress</a>
   </nav>
-  <div class="topbar-badge">No signup · 100% free · Runs in your browser</div>
+  <div class="topbar-right">
+    <div class="topbar-badge">
+      <span class="status-dot" aria-hidden="true"></span>
+      No signup · 100% free · Runs in your browser
+    </div>
+    <button class="icon-btn theme-toggle" id="btn-theme-toggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+      ◐
+    </button>
+  </div>
 </header>
 
 <!-- ============ HOME ============ -->
@@ -38,33 +46,42 @@
     <p class="hero-eyebrow">A little tool for people who move paperwork all day</p>
     <h1>Edit a PDF the way<br>you'd mark up a paper page.</h1>
     <p class="hero-sub">Drop an offer letter in, sign it, drop an image in, send it back out. Nothing you upload ever leaves this browser tab — there's no account, no server, no waiting.</p>
+    <div class="hero-actions">
+      <a href="#/edit" class="btn btn-primary btn-lg">Open PDF Editor</a>
+      <a href="#/merge" class="btn btn-secondary btn-lg">Merge PDFs</a>
+    </div>
   </section>
 
   <section class="tool-grid" aria-label="Tools">
     <a class="tool-card" href="#/edit">
       <span class="tool-card-icon">🖊️</span>
       <h2>Edit</h2>
-      <p>Add text, images and signatures anywhere on the page. Rotate, delete and reorder pages while you're in there.</p>
+      <p>Click existing text or images to edit in place. Add text, images and signatures anywhere. Rotate, delete and reorder pages.</p>
+      <span class="tool-card-cta">Open tool →</span>
     </a>
     <a class="tool-card" href="#/merge">
       <span class="tool-card-icon">🧩</span>
       <h2>Merge</h2>
       <p>Combine offer letters, IDs and reference checks into a single ordered PDF.</p>
+      <span class="tool-card-cta">Combine files →</span>
     </a>
     <a class="tool-card" href="#/split">
       <span class="tool-card-icon">✂️</span>
       <h2>Split &amp; extract</h2>
       <p>Pull specific pages out of a long document, or break one file into several.</p>
+      <span class="tool-card-cta">Extract pages →</span>
     </a>
     <a class="tool-card" href="#/fill">
       <span class="tool-card-icon">🗒️</span>
       <h2>Fill a form</h2>
       <p>Type straight into a form's existing fields — checkboxes and dropdowns included.</p>
+      <span class="tool-card-cta">Fill fields →</span>
     </a>
     <a class="tool-card" href="#/compress">
       <span class="tool-card-icon">🗜️</span>
       <h2>Compress</h2>
       <p>Shrink a bulky, scanned PDF down to something you can actually email.</p>
+      <span class="tool-card-cta">Shrink file →</span>
     </a>
   </section>
 
@@ -82,51 +99,54 @@
       <span class="dropzone-icon">🖊️</span>
       <h2>Edit a PDF</h2>
       <p>Click existing text to edit it without changing the rest of the PDF. Add text, images, signatures, reorder or rotate pages — then download.</p>
-      <label class="btn btn-primary">
+      <label class="btn btn-primary btn-lg">
         Choose a PDF
         <input type="file" id="edit-file-input" accept="application/pdf" hidden />
       </label>
-      <p class="dropzone-hint">or drag a file in here</p>
+      <p class="dropzone-hint">or drag and drop a PDF file anywhere here</p>
     </div>
   </div>
 
   <div id="editor-shell" class="editor-shell" hidden>
     <!-- left tool rail -->
     <aside class="tool-rail" aria-label="Editing tools">
-      <button class="rail-btn active" data-tool-mode="select" title="Select / move">
+      <button class="rail-btn active" data-tool-mode="select" title="Select or edit existing content (V)">
         <span>↖</span><small>Select</small>
       </button>
-      <button class="rail-btn" data-tool-mode="text" title="Add text">
+      <button class="rail-btn" data-tool-mode="text" title="Add new text box (T)">
         <span>T</span><small>Text</small>
       </button>
-      <button class="rail-btn" data-tool-mode="image" title="Add image">
+      <button class="rail-btn" data-tool-mode="image" title="Add image (I)">
         <span>🖼</span><small>Image</small>
       </button>
-      <button class="rail-btn" data-tool-mode="signature" title="Add signature">
+      <button class="rail-btn" data-tool-mode="signature" title="Add signature (S)">
         <span>✒</span><small>Sign</small>
       </button>
-      <button class="rail-btn" data-tool-mode="whiteout" title="Cover / delete existing content">
+      <button class="rail-btn" data-tool-mode="whiteout" title="Cover / whiteout area (W)">
         <span>⬜</span><small>Cover</small>
       </button>
       <div class="rail-divider"></div>
-      <button class="rail-btn" id="btn-toggle-pages" title="Show pages">
+      <button class="rail-btn" id="btn-toggle-pages" title="Show/hide pages panel">
         <span>▤</span><small>Pages</small>
       </button>
-      <input type="file" id="editor-image-input" accept="image/png,image/jpeg" hidden />
+      <input type="file" id="editor-image-input" accept="image/png,image/jpeg,image/webp" hidden />
     </aside>
 
     <!-- main canvas -->
     <div class="editor-main">
       <div class="editor-topbar">
-        <span id="editor-filename" class="editor-filename">document.pdf</span>
+        <div class="editor-file-group">
+          <span id="editor-filename" class="editor-filename" title="Current file">document.pdf</span>
+          <button class="btn btn-ghost btn-sm" id="btn-edit-new-file" title="Open a different PDF">Change PDF</button>
+        </div>
         <div class="history-controls">
           <button id="btn-undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled>↺</button>
-          <button id="btn-redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled>↻</button>
+          <button id="btn-redo" aria-label="Redo" title="Redo (Ctrl+Y / Ctrl+Shift+Z)" disabled>↻</button>
         </div>
         <div class="zoom-controls">
-          <button id="zoom-out" aria-label="Zoom out">–</button>
-          <span id="zoom-level">100%</span>
-          <button id="zoom-in" aria-label="Zoom in">+</button>
+          <button id="zoom-out" aria-label="Zoom out" title="Zoom out">–</button>
+          <span id="zoom-level" title="Click to reset zoom">100%</span>
+          <button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
         </div>
         <button class="btn btn-primary" id="btn-download-edit">Download PDF</button>
       </div>
@@ -139,8 +159,8 @@
     <!-- right page organizer -->
     <aside class="page-panel" id="page-panel" aria-label="Pages">
       <div class="page-panel-head">
-        <h3>Pages</h3>
-        <label class="btn btn-ghost btn-sm">
+        <h3>Pages <span id="editor-page-count" class="badge-count"></span></h3>
+        <label class="btn btn-ghost btn-sm" title="Append another PDF to this document">
           + Add PDF
           <input type="file" id="editor-merge-input" accept="application/pdf" hidden />
         </label>
@@ -152,8 +172,13 @@
 
 <!-- ============ MERGE TOOL ============ -->
 <main id="view-merge" class="view simple-view" hidden>
-  <h1>Merge PDFs</h1>
-  <p class="view-sub">Add files, drag to reorder, then merge into one PDF.</p>
+  <div class="view-header">
+    <div>
+      <h1>Merge PDFs</h1>
+      <p class="view-sub">Add files, drag to reorder, then merge into one combined PDF.</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="btn-merge-clear" hidden>Clear all</button>
+  </div>
 
   <div id="merge-dropzone" class="dropzone dropzone-compact">
     <div class="dropzone-inner">
@@ -175,8 +200,13 @@
 
 <!-- ============ SPLIT TOOL ============ -->
 <main id="view-split" class="view simple-view" hidden>
-  <h1>Split &amp; extract pages</h1>
-  <p class="view-sub">Choose a PDF, tick the pages you want, then export them.</p>
+  <div class="view-header">
+    <div>
+      <h1>Split &amp; extract pages</h1>
+      <p class="view-sub">Choose a PDF, tick the pages you want, then export them.</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="btn-split-reset" hidden>Choose another PDF</button>
+  </div>
 
   <div id="split-dropzone" class="dropzone dropzone-compact">
     <div class="dropzone-inner">
@@ -193,9 +223,10 @@
     <div class="split-toolbar">
       <button class="btn btn-ghost btn-sm" id="split-select-all">Select all</button>
       <button class="btn btn-ghost btn-sm" id="split-select-none">Select none</button>
+      <span id="split-selection-count" class="selection-pill">0 selected</span>
       <span class="spacer"></span>
-      <button class="btn btn-secondary" id="btn-split-extract">Download selected as one PDF</button>
       <button class="btn btn-secondary" id="btn-split-each">Download each page separately</button>
+      <button class="btn btn-primary" id="btn-split-extract">Download selected as one PDF</button>
     </div>
     <div id="split-thumb-grid" class="thumb-grid"></div>
   </div>
@@ -203,8 +234,13 @@
 
 <!-- ============ FILL FORM TOOL ============ -->
 <main id="view-fill" class="view simple-view" hidden>
-  <h1>Fill a form</h1>
-  <p class="view-sub">If your PDF has real form fields, they'll show up here as inputs.</p>
+  <div class="view-header">
+    <div>
+      <h1>Fill a form</h1>
+      <p class="view-sub">If your PDF has interactive form fields, they'll show up here as clean inputs.</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="btn-fill-reset" hidden>Choose another PDF</button>
+  </div>
 
   <div id="fill-dropzone" class="dropzone dropzone-compact">
     <div class="dropzone-inner">
@@ -229,21 +265,26 @@
           <input type="checkbox" id="fill-flatten" />
           Flatten form when downloading (fields become permanent text)
         </label>
-        <button class="btn btn-primary btn-lg" id="btn-fill-download">Download filled PDF</button>
+        <button class="btn btn-primary btn-lg" id="btn-fill-download" style="width:100%;justify-content:center;">Download filled PDF</button>
       </div>
     </div>
   </div>
 
   <div id="fill-empty-state" class="empty-state" hidden>
-    <p>This PDF doesn't have any fillable form fields.</p>
-    <p>Try the <a href="#/edit">Edit tool</a> instead — you can click anywhere to place text.</p>
+    <p><strong>This PDF doesn't have any fillable form fields.</strong></p>
+    <p>Try the <a href="#/edit">Edit tool</a> instead — you can click anywhere on the page to place or edit text.</p>
   </div>
 </main>
 
 <!-- ============ COMPRESS TOOL ============ -->
 <main id="view-compress" class="view simple-view" hidden>
-  <h1>Compress a PDF</h1>
-  <p class="view-sub">Preserves native text and vector content whenever possible. Only image-only/scanned PDFs use lossy image compression.</p>
+  <div class="view-header">
+    <div>
+      <h1>Compress a PDF</h1>
+      <p class="view-sub">Preserves native text and vector content whenever possible. Only image-only/scanned PDFs use lossy image compression.</p>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="btn-compress-reset" hidden>Choose another PDF</button>
+  </div>
 
   <div id="compress-dropzone" class="dropzone dropzone-compact">
     <div class="dropzone-inner">
@@ -256,17 +297,26 @@
     </div>
   </div>
 
-  <div id="compress-workspace" hidden>
+  <div id="compress-workspace" class="compress-card" hidden>
+    <div class="compress-file-banner">
+      <span id="compress-filename" class="editor-filename">document.pdf</span>
+      <span id="compress-orig-badge" class="selection-pill">–</span>
+    </div>
+    <p id="compress-note" class="compress-note">–</p>
     <div class="compress-controls">
-      <span>Compression:</span>
+      <span>Compression level:</span>
       <label class="radio-pill"><input type="radio" name="cq" value="high" checked /> High quality</label>
       <label class="radio-pill"><input type="radio" name="cq" value="medium" /> Balanced</label>
       <label class="radio-pill"><input type="radio" name="cq" value="low" /> Smallest file</label>
-      <button class="btn btn-primary" id="btn-compress-run">Compress</button>
+      <button class="btn btn-primary" id="btn-compress-run">Compress PDF</button>
     </div>
     <div id="compress-result" class="compress-result" hidden>
-      <p id="compress-note" class="compress-note">–</p>
-      <p><strong id="compress-before">–</strong> → <strong id="compress-after">–</strong></p>
+      <div class="compress-stats">
+        <span id="compress-before">–</span>
+        <span class="arrow">→</span>
+        <strong id="compress-after">–</strong>
+        <span id="compress-savings" class="savings-badge"></span>
+      </div>
       <button class="btn btn-primary btn-lg" id="btn-compress-download">Download compressed PDF</button>
     </div>
   </div>
@@ -279,41 +329,49 @@
     <button class="icon-btn" id="sig-close" aria-label="Close">✕</button>
   </div>
   <div class="sig-tabs">
-    <button class="sig-tab active" data-sig-tab="draw">Draw</button>
-    <button class="sig-tab" data-sig-tab="type">Type</button>
-    <button class="sig-tab" data-sig-tab="upload">Upload</button>
+    <button class="sig-tab active" data-sig-tab="draw" type="button">Draw</button>
+    <button class="sig-tab" data-sig-tab="type" type="button">Type</button>
+    <button class="sig-tab" data-sig-tab="upload" type="button">Upload</button>
   </div>
 
   <div class="sig-panel" data-sig-panel="draw">
-    <canvas id="sig-draw-canvas" width="600" height="220"></canvas>
-    <button class="btn btn-ghost btn-sm" id="sig-clear-draw">Clear</button>
+    <div class="sig-canvas-wrap">
+      <canvas id="sig-draw-canvas" width="600" height="220"></canvas>
+      <span class="sig-baseline-hint">Sign above the line</span>
+    </div>
+    <div class="sig-draw-actions">
+      <label class="sig-color-label">Ink
+        <input type="color" id="sig-ink-color" value="#1c2530" />
+      </label>
+      <button class="btn btn-ghost btn-sm" id="sig-clear-draw" type="button">Clear pad</button>
+    </div>
   </div>
 
   <div class="sig-panel" data-sig-panel="type" hidden>
-    <input type="text" id="sig-type-input" placeholder="Type your name" maxlength="40" />
+    <input type="text" id="sig-type-input" placeholder="Type your full name" maxlength="40" autocomplete="off" />
     <div id="sig-type-preview" class="sig-type-preview"></div>
   </div>
 
   <div class="sig-panel" data-sig-panel="upload" hidden>
     <label class="btn btn-secondary">
-      Choose an image
-      <input type="file" id="sig-upload-input" accept="image/png,image/jpeg" hidden />
+      Choose a signature image
+      <input type="file" id="sig-upload-input" accept="image/png,image/jpeg,image/webp" hidden />
     </label>
     <div id="sig-upload-preview" class="sig-upload-preview"></div>
   </div>
 
   <div class="sig-modal-foot">
-    <button class="btn btn-ghost" id="sig-cancel">Cancel</button>
-    <button class="btn btn-primary" id="sig-confirm">Use this signature</button>
+    <button class="btn btn-ghost" id="sig-cancel" type="button">Cancel</button>
+    <button class="btn btn-primary" id="sig-confirm" type="button">Use this signature</button>
   </div>
 </dialog>
 
 <!-- ============ TOAST ============ -->
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <footer class="site-footer">
   <p>Created with ❤️ by a Tech Recruiter — free forever, for recruiters and everyone else.</p>
-  <p class="footer-sub">Your files never leave your browser.</p>
+  <p class="footer-sub">100% Client-Side · Your files never leave your browser.</p>
 </footer>
 
 <!-- ============ LIBRARIES ============ -->
