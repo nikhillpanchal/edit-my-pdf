@@ -1,28 +1,64 @@
-# Edit My PDF v3.5
+# Edit My PDF
 
-Open the standalone HTML in a current desktop browser. For the source version, run `python -m http.server 8000 --bind 127.0.0.1` from this directory and open http://127.0.0.1:8000/. For static hosting, deploy index.html with css, js, fonts and licenses. Run `python bundle.py` from this directory to regenerate the standalone file one directory above.
+[**Open Edit My PDF**](https://nikhillpanchal.github.io/edit-my-pdf/) · Free to use · No sign-up · Runs in your browser
 
-For an existing v3.4 installation, replace js/app.js, css/styles.css and the complete fonts folder and refresh the browser cache. For a fresh deployment, put the contents of this folder in your site root. Keep index.html beside the js, css, fonts and licenses folders. js/tools.js handles compression and conversion. The app processes documents locally. Google Fonts may load over the internet. System fonts substitute when offline.
+Edit a résumé, fill a form, combine documents or convert between PDF and Word. Choose a file or drag it onto any of the six tools. Download the result to keep your changes.
 
-## Using the tools
+## What's new in v4.0
 
-- Select a PDF or DOCX to start compression. Results appear progressively. Original quality repacks without resizing images. Balanced and Compact automatically reduce supported image quality and dimensions. Download any finished version. Only improvements in size appear. The optional limit changes the recommendation immediately without processing again. These are measured sizes for the available settings, not an absolute minimum. Keep your original and inspect reduced images, especially scans. Masked images, some codecs and some colour spaces are skipped. Large documents take longer and may exceed browser memory.
-- Fill form supports standard AcroForm text, checkbox, radio, list and dropdown fields. The sidebar mirrors controls over the page. Flatten makes the answers permanent. For scans and static forms, use the offered link to place text manually. XFA, digital signing, custom scripts and full Unicode coverage are outside this version. Rewriting signed files can invalidate signatures.
-- In Edit, select a text box and use I to toggle italics. Existing text follows the detected style. New text and replacement text are written as selectable PDF text. Reopen the download in Edit and click a text run to change it. A standard viewer allows selection and copying. New text near an existing line snaps to its baseline. Drag to reposition. The app bundles Open Sans in four upright weights and Carlito in four styles. Missing fonts may be substituted with standard PDF fonts. Previously rasterized text cannot be recovered automatically. Read the export behaviour below before editing personal information. Download before leaving. A download request cannot confirm that the browser completed the save.
-- PDF to Word defaults to full-page PNG pictures at the original page dimensions. This preserves the layout but text is not editable. Editable mode estimates positions, colours, heading emphasis, list dots and line spacing. Graphics on text pages are omitted. Font substitutions, columns, reading order, page breaks and tables may differ. Scans remain pictures. No OCR. Word to PDF uses image-based browser rendering. Review pagination, pictures and formatting. Convert legacy .doc files to .docx in Word first.
-- Use unencrypted files. Large high-resolution files can use substantial browser memory. This build has not been audited for deployment with untrusted public uploads.
+- **Bulleted lists** – Select a text box and click **• Bullets**. Press **Enter** to continue the list, **Enter** again on an empty bullet to finish, or **Shift + Enter** for a line break without another bullet.
+- **Icon selection** – Click a detected icon to move, replace or remove it. Small icons have a separate drag handle.
+- **Blank pages** – In the **Pages** panel, choose **+ Blank page**. Insert up to 50 pages at a time before the first page or after any page. Match a nearby page or choose A4 or Letter.
 
-## Rotation and privacy in v3.4
+## Choose a tool
 
-- Rotation is stored per page, including when opening an already rotated PDF. Page content, annotations and new edits rotate together. Undo and redo preserve their original coordinates.
-- Replacing or deleting existing text or images rebuilds the affected page background from rendered pixels, overwriting the edit regions before encoding the image. The original background on that page loses search, selection and screen-reader text. Replacement text and new text remain selectable unless flattened by a later cover. Pages without these changes retain their existing text layer.
-- With Cover, drag a rectangle over the full sensitive area with a small margin. At download, the background and all edits through the last cover on that page are combined into one opaque image. Add any replacement wording after the final cover to keep that wording selectable. Affected pages can become larger.
-- Keep the original separately. Check every occurrence, including other pages, images and filenames. Inspect the exported PDF and verify the result before sharing. Previously downloaded versions do not change. This is a visual editing tool with no independent redaction or security certification.
+| Tool | What you can do |
+| --- | --- |
+| **Edit** | Change detected text, match nearby fonts, adjust size and colour, apply bold or italics, add images and signatures, and undo or redo changes. Rotate, reorder, insert or delete pages. |
+| **Merge** | Arrange multiple PDFs in the order you want and download one document. |
+| **Split** | Extract selected pages into a new PDF or download each page separately. |
+| **Fill form** | Complete supported PDF text fields, checkboxes, radio buttons and lists. Choose **Flatten** to make answers permanent. |
+| **Compress** | Compare measured PDF or DOCX file sizes and download the version that suits your needs. |
+| **Convert** | Convert PDF to Word in either of two modes, or turn a DOCX file into a PDF. |
 
+## Editing tips
 
-## Moving text and wrapping in v3.4
+- **Move a whole line** – Click detected text or a new text box and drag **Move**. To move only a few words, highlight them, choose **Split selection** and position the new box.
+- **Make room for longer text** – Drag the corner handle to set the wrapping width. **Auto space** pushes content down across the full page and can increase page height. Turn it off for fixed-size layouts or pages with multiple columns. Text does not flow onto a new page automatically.
+- **Add pages from an existing file** – Use **+ Add PDF** in the Pages panel. Use **+ Blank page** for an empty sheet.
+- **Save your work** – Use **Download PDF** before leaving the editor. Check the downloaded copy before sharing it. Keep your original in case you need to start over.
 
-- In Select mode, click an existing line or an added box. Drag the green Move handle. To move part of a line, highlight the words and choose Split selection. Drag the new box into place immediately. The temporary position may overlap other text. Use the corner handle to set the wrap width.
-- Enter finishes typing. Shift+Enter adds a line. Auto space inserts full-width rows and increases the PDF page height. The original background on that page becomes an image. Switch Auto space off to keep fixed dimensions and adjust the box manually. Inspect columns, graphics, tables and coloured headers before sharing.
-- Only detected horizontal text runs can be edited. Scanned words, existing interactive form widgets, links and rotated lettering cannot be repositioned as text boxes. The editor does not paginate into new pages.
-- A missing optional font falls back to a built-in PDF font where the characters are supported. Keep the bundled fonts for best results. The editor handles coincident text runs and some incorrect single-glyph mappings. It does not spell-check or remove ordinary repeated characters.
+## Compression and conversion
+
+Compression compares **Original quality**, **Balanced** and **Compact**. Original quality repacks the file without resizing images. Balanced and Compact reduce image detail. An optional size limit helps identify a suitable result. Already optimised files may shrink very little.
+
+| Conversion | Best for | What to expect |
+| --- | --- | --- |
+| PDF → Word · Preserve layout | Keeping the page appearance | Each page becomes a picture in Word. Text inside the picture cannot be edited. |
+| PDF → Word · Editable text | Revising the wording | The converter rebuilds text lines. Fonts, columns and tables can shift, and some graphics may be omitted. |
+| Word → PDF | Sharing a DOCX as rendered pages | The PDF is image-based. Check page breaks and font substitutions. Text is not searchable. |
+
+Save older Word files as `.docx` before converting or compressing them.
+
+## Privacy and limitations
+
+The app processes documents locally in your browser. It does not upload your files to a conversion server. The interface may request fonts from Google Fonts.
+
+- Use unencrypted PDFs. Large documents can require substantial browser memory.
+- Scanned pages and icons embedded in a single background image may require manual placement of new text or images. The editor does not perform OCR.
+- On rebuilt pages, the editor adds a selectable text layer over the rendered background. Some characters, reading order, links and interactive fields may change. **Cover** can remove selection for an entire text segment. Use a dedicated redaction tool for sensitive information.
+- A signature placed in the editor is a visual mark. Editing a digitally signed PDF can invalidate its signature.
+
+## Run locally or publish on GitHub Pages
+
+The standalone release bundles the application code, styles, required libraries and editing fonts in **`index.html`**. No build step or application server is required.
+
+1. Open `index.html` directly in a desktop browser, or use **Open with Live Server** in VS Code.
+2. To update the existing GitHub Pages site, replace `index.html` in the publishing folder and commit the change. Keep the previous commit available for rollback.
+3. After deployment, refresh the live site and test a sample edit, download and reopen.
+
+`README.md` provides the documentation shown on GitHub. Updating it alone leaves the running editor unchanged.
+
+---
+
+Created with ❤️ by a Tech Recruiter — free forever, for recruiters and everyone else.
